@@ -37,7 +37,7 @@ const structuredData = videoStructuredData
   ? { '@context': 'https://schema.org', '@graph': [articleStructuredData, videoStructuredData] }
   : { '@context': 'https://schema.org', ...articleStructuredData };
 ---
-<BaseLayout title={entry.data.title} fullTitle={entry.data.seoTitle} description={entry.data.description} socialTitle={entry.data.socialTitle} socialDescription={entry.data.socialDescription} image={socialImage} imageAlt={entry.data.coverAlt} type="article" structuredData={structuredData}>
+<BaseLayout title={entry.data.title} fullTitle={entry.data.seoTitle} description={entry.data.description} socialTitle={entry.data.socialTitle} socialDescription={entry.data.socialDescription} image={socialImage} imageAlt={entry.data.coverAlt} imageDimensions={entry.data.socialImageDimensions} type="article" structuredData={structuredData}>
   <header class:list={['article-header', 'shell', compactMobileTitle && 'article-header--compact-mobile-title']}>
     <a class="back-link" href="/engineering-notes">← Engineering Notes</a><p class="eyebrow">{entry.data.noteNumber ? `Engineering Note #${entry.data.noteNumber}` : entry.data.category}</p>
     {entry.data.noteNumber && <p class="article-category">{entry.data.category}</p>}

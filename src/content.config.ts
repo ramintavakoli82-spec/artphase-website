@@ -10,6 +10,10 @@ const notes = defineCollection({
     category: z.string(), tags: z.array(z.string()), readingTime: z.string(), draft: z.boolean().default(false),
     coverImage: z.string().optional(), coverAlt: z.string().optional(), coverCaption: z.string().optional(),
     socialImage: z.string().optional(),
+    socialImageDimensions: z.object({
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    }).optional(),
     listingImage: z.string().optional(), listingDescription: z.string().optional(),
     coverDisplay: z.boolean().default(true),
     socialTitle: z.string().optional(), socialDescription: z.string().optional(),

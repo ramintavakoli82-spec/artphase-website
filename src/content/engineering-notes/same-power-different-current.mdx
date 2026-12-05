@@ -1,0 +1,373 @@
+---
+title: Same 1,000 HP. Different Current.
+seoTitle: "Low vs. Medium Voltage VFDs: 1,000 HP Current Comparison | ARTPHASE"
+noteNumber: 22
+subtitle: Why medium-voltage VFDs matter in high-power industrial applications
+description: "Why does a 1,000 HP motor draw about 840 A at 600 V but only 121 A at 4.16 kV? Compare VFD motor current, cable losses and LV vs. MV selection."
+listingDescription: "Compare two 1,000 HP motor-drive systems at 600 V and 4.16 kV, with worked current calculations, cable-loss examples and practical selection considerations."
+socialTitle: Same 1,000 HP. Different Current.
+publicationDate: 2026-12-04
+category: VFDs & Motors
+tags: [medium voltage, low voltage, VFD, motor current, cable losses, voltage drop, motor selection, industrial power, energy efficiency]
+readingTime: 14 min read
+draft: false
+coverImage: /images/engineering-notes/same-power-different-current.webp
+listingImage: /images/engineering-notes/same-power-different-current.webp
+socialImage: /images/engineering-notes/same-power-different-current-social.png
+socialImageDimensions: { width: 1200, height: 630 }
+coverAlt: Comparison of two 1,000 HP motors showing 840 A at 600 V and 121 A at 4.16 kV.
+coverDisplay: false
+video:
+  name: Same 1,000 HP. Different Current.
+  description: Silent animation comparing motor-side current and illustrative resistive cable losses for two 1,000 HP motor-drive systems.
+  contentUrl: /images/engineering-notes/same-power-different-current.mp4
+  thumbnailUrl: /images/engineering-notes/same-power-different-current.webp
+  duration: PT34S
+---
+
+import EngineeringTable from '../../components/EngineeringTable.astro';
+import EngineeringVideo from '../../components/EngineeringVideo.astro';
+import EquationBlock from '../../components/EquationBlock.astro';
+import MotorVoltageComparison from '../../components/MotorVoltageComparison.astro';
+import ReferenceList from '../../components/ReferenceList.astro';
+import '../../styles/note-22.css';
+
+Two industrial motor-drive systems can deliver the same 1,000 HP of mechanical shaft power while carrying very different electrical currents. At 600 V, the estimated motor line current is approximately <strong class="note22-accent">840 A</strong>. At 4.16 kV, it is approximately <strong class="note22-accent">121 A</strong>, assuming the same motor efficiency and power factor.
+
+That is an <strong class="note22-accent">85.6% reduction in current</strong>. The fundamental advantage of a medium-voltage (MV) drive system is not that it creates more energy or intrinsically makes a motor more efficient. It is that a higher operating voltage allows a given power to be delivered at a lower current. In high-power applications, this can significantly affect the design and economics of the entire electrical installation.
+
+<div class="note22-media">
+  <EngineeringVideo
+    src="/images/engineering-notes/same-power-different-current.mp4"
+    poster="/images/engineering-notes/same-power-different-current.webp"
+    alt="Silent animation comparing 840 A at 600 V with 121 A at 4.16 kV for two 1,000 HP motor-drive systems"
+    captionId="note22-animation-caption"
+    caption="Animation: comparison of two separately rated three-phase motor-drive systems at the same mechanical shaft output. Currents are engineering estimates at the rated operating point, not nameplate ratings or measurements. The cable-loss illustration assumes equal effective resistance per phase."
+  />
+</div>
+
+<details class="note22-transcript">
+  <summary>Animation transcript and visual summary</summary>
+  <p>The animation uses single-line motor-drive diagrams, proportional current bars, the three-phase current equation and a comparison of resistive cable losses at equal phase resistance.</p>
+  <ul>
+    <li>00:00 — Two motor-drive systems. Both deliver 1,000 HP of shaft power.</li>
+    <li>00:04.3 — At 600 V, the estimated motor line current is about 840 A.</li>
+    <li>00:08.3 — At 4.16 kV, the same shaft power requires only about 121 A.</li>
+    <li>00:12.2 — That is 85.6% less current. The comparison uses equal PF and efficiency.</li>
+    <li>00:17.4 — Cable resistive losses vary with I². Here, resistance is held constant.</li>
+    <li>00:22 — Actual savings depend on cable sizing, length, temperature and installation.</li>
+    <li>00:27 — MV also requires different insulation, protection and maintenance provisions.</li>
+  </ul>
+</details>
+
+## 1. What are we comparing?
+
+Consider two different motor-drive systems, each selected to deliver 1,000 mechanical horsepower at its rated operating point:
+
+- System A: a 600 V low-voltage VFD and a matching 600 V motor.
+- System B: a 4,160 V medium-voltage VFD and a matching 4,160 V motor.
+
+Both motors deliver the same shaft power. For this comparison, both have an assumed motor efficiency of 95% and a motor power factor of 0.90. The specified voltages are the nominal fundamental line-to-line RMS voltages at the motor. For a first-order balanced three-phase calculation, the motor voltage and current are represented by their sinusoidal-equivalent fundamental quantities; additional PWM harmonic components and losses are neglected. Real VFD output is not necessarily sinusoidal.
+
+The two motors are independently rated for their respective voltage classes. This is not a proposal to connect a 600 V motor to a 4.16 kV drive or to raise an existing motor's voltage. The comparison is on the **motor side of the VFD**, not its AC supply terminals or DC link.
+
+## 2. The three-phase power equation
+
+For a balanced three-phase motor under the above simplified assumptions:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+P_{\mathrm{elec}} = \sqrt{3}\,V_{\mathrm{LL}} I_{\mathrm{L}}\,\mathrm{PF}
+$$
+</EquationBlock>
+</div>
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+P_{\mathrm{shaft}} = \eta P_{\mathrm{elec}}
+$$
+</EquationBlock>
+</div>
+
+Combining the two:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+I_{\mathrm{L}} = \frac{P_{\mathrm{shaft}}}{\sqrt{3}\,V_{\mathrm{LL}}\,\mathrm{PF}\,\eta}
+$$
+</EquationBlock>
+</div>
+
+Where:
+
+<EngineeringTable number="1" caption="Symbols in the motor current equation" scrollLabel="Symbols in the motor current equation">
+  <thead>
+    <tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><span>P<sub>shaft</sub></span></th><td>Mechanical output power at the motor shaft</td><td>W</td></tr>
+    <tr><th scope="row"><span>P<sub>elec</sub></span></th><td>Electrical active power at the motor terminals</td><td>W</td></tr>
+    <tr><th scope="row"><span>V<sub>LL</sub></span></th><td>Fundamental line-to-line RMS motor voltage</td><td>V</td></tr>
+    <tr><th scope="row"><span>I<sub>L</sub></span></th><td>Estimated motor line current (sinusoidal-equivalent RMS)</td><td>A</td></tr>
+    <tr><th scope="row">PF</th><td>Assumed motor fundamental power factor (cos φ)</td><td>dimensionless</td></tr>
+    <tr><th scope="row">η</th><td>Assumed motor efficiency</td><td>dimensionless</td></tr>
+  </tbody>
+</EngineeringTable>
+
+Using the rounded engineering conversion 1 mechanical HP ≈ 746 W <a href="#ref-1">[1]</a>:
+
+<span>P<sub>shaft</sub></span> = 1,000 × 746 = 746,000 W = 746 kW.
+
+<span>P<sub>elec</sub></span> = 746 / 0.95 ≈ 785.26 kW.
+
+<span>S<sub>motor</sub></span> ≈ 785.26 / 0.90 = 872.51 kVA.
+
+These are the same for both example motors because the shaft power, efficiency and power factor are held constant.
+
+### Case A — 600 V low-voltage system
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+I_{\mathrm{LV}} = \frac{746{,}000\,\mathrm{W}}{\sqrt{3}\,(600\,\mathrm{V})(0.90)(0.95)}
+$$
+</EquationBlock>
+</div>
+
+<span>I<sub>LV</sub></span> ≈ **839.58 A**, or approximately <strong class="note22-accent">840 A</strong>.
+
+### Case B — 4.16 kV medium-voltage system
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+I_{\mathrm{MV}} = \frac{746{,}000\,\mathrm{W}}{\sqrt{3}\,(4{,}160\,\mathrm{V})(0.90)(0.95)}
+$$
+</EquationBlock>
+</div>
+
+<span>I<sub>MV</sub></span> ≈ **121.09 A**, or approximately <strong class="note22-accent">121 A</strong>.
+
+<EngineeringTable number="2" caption="Comparison at 1,000 HP" scrollLabel="Comparison at 1,000 HP">
+  <thead>
+    <tr><th scope="col">Parameter</th><th scope="col">Low voltage</th><th scope="col">Medium voltage</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Motor shaft output</th><td>1,000 HP</td><td>1,000 HP</td></tr>
+    <tr><th scope="row">Shaft power (rounded conversion)</th><td>746 kW</td><td>746 kW</td></tr>
+    <tr><th scope="row">Motor voltage, line-to-line</th><td>600 V</td><td>4,160 V</td></tr>
+    <tr><th scope="row">Assumed motor efficiency</th><td>95%</td><td>95%</td></tr>
+    <tr><th scope="row">Assumed motor power factor</th><td>0.90</td><td>0.90</td></tr>
+    <tr><th scope="row">Estimated motor input active power</th><td>785.26 kW</td><td>785.26 kW</td></tr>
+    <tr><th scope="row">Estimated motor apparent power</th><td>872.51 kVA</td><td>872.51 kVA</td></tr>
+    <tr><th scope="row">Estimated motor line current</th><td><strong>839.58 A</strong></td><td><strong>121.09 A</strong></td></tr>
+  </tbody>
+</EngineeringTable>
+
+The reduction is:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+\text{Reduction (\%)} = 100\left(1 - \frac{I_{\mathrm{MV}}}{I_{\mathrm{LV}}}\right)
+$$
+</EquationBlock>
+</div>
+
+= (1 − 600 / 4,160) × 100 = **85.58% ≈ 85.6%**.
+
+For equal shaft power, PF and efficiency, current is inversely proportional to voltage. The 4.16 kV system carries about 14.4% of the 600 V current. The LV current is 6.93 times the MV current.
+
+## 3. How does the advantage change with motor size?
+
+The table below uses the same assumptions for all illustrative cases: 95% motor efficiency, 0.90 motor power factor, balanced three-phase operation and 746 W/HP. Actual motor PF and efficiency vary with design, rating and operating point.
+
+<EngineeringTable number="3" caption="Estimated motor line currents rounded to the nearest ampere" scrollLabel="Estimated motor line currents rounded to the nearest ampere">
+  <thead>
+    <tr><th scope="col">Motor shaft output (HP)</th><th scope="col">600 V (A)</th><th scope="col">2,300 V (A)</th><th scope="col">4,160 V (A)</th><th scope="col">6,600 V (A)</th><th scope="col">11,000 V (A)</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">250</th><td>210</td><td>55</td><td>30</td><td>19</td><td>11</td></tr>
+    <tr><th scope="row">500</th><td>420</td><td>110</td><td>61</td><td>38</td><td>23</td></tr>
+    <tr><th scope="row">750</th><td>630</td><td>164</td><td>91</td><td>57</td><td>34</td></tr>
+    <tr><th scope="row">1,000</th><td>840</td><td>219</td><td>121</td><td>76</td><td>46</td></tr>
+    <tr><th scope="row">1,500</th><td>1,259</td><td>329</td><td>182</td><td>114</td><td>69</td></tr>
+    <tr><th scope="row">2,000</th><td>1,679</td><td>438</td><td>242</td><td>153</td><td>92</td></tr>
+    <tr><th scope="row">3,000</th><td>2,519</td><td>657</td><td>363</td><td>229</td><td>137</td></tr>
+    <tr><th scope="row">5,000</th><td>4,198</td><td>1,095</td><td>605</td><td>382</td><td>229</td></tr>
+  </tbody>
+</EngineeringTable>
+
+These are mathematical illustrations, not a claim that commercially available VFDs or motors exist in every combination shown, and not a code-based full-load current table. The percentage current reduction between any two voltages stays the same under equal PF and efficiency, but the absolute difference becomes much larger as motor power increases.
+
+<MotorVoltageComparison />
+
+## 4. Why cable current matters
+
+For a high-power low-voltage motor, the relatively high current can require multiple parallel conductors per phase, larger termination areas, substantial cable-tray space and high-current switchgear or distribution equipment on the appropriate side of the drive.
+
+At medium voltage, the lower current can reduce the required conductor cross-section, number of parallel runs and associated installation effort. The advantage becomes especially relevant for remote pumping stations, mining conveyors, large fans, compressors and other high-power loads with long motor feeders. Manufacturer guidance also identifies long cable runs as a significant LV/MV selection factor <a href="#ref-2">[2]</a>.
+
+However, conductor cross-section is not the same as overall cable diameter. MV cables have different insulation, shielding, termination, bending-radius and installation requirements. They are not necessarily physically smaller or cheaper in every installation. Ampacity, voltage drop, short-circuit withstand, insulation class, drive compatibility and local requirements must all be checked. Upstream current depends on the actual site supply voltage and transformer/drive arrangement; a downstream MV motor does not automatically reduce current on a 600 V upstream feeder.
+
+## 5. Cable losses: why current has a squared effect
+
+For three balanced phase conductors, neglecting harmonic-dependent effects:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+P_{\mathrm{cable}} = 3 I_{\mathrm{L}}^2 R_{\mathrm{phase}}
+$$
+</EquationBlock>
+</div>
+
+<span>R<sub>phase</sub></span> is the effective one-way resistance of the complete conductor arrangement for one phase over the cable run, at the assumed operating temperature. If parallel conductors are present, use their equivalent effective phase resistance. Do not double the length as in a single-phase two-wire loop.
+
+To isolate the effect of current, assume <span>R<sub>phase</sub></span> = 0.010 Ω (10 mΩ) in both systems. This is an illustrative resistance, not a cable selection or a claim about the actual resistance of any particular cable length. The substitutions show current to six decimal places. The loss results use full-precision currents.
+
+### 600 V system
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+P_{\mathrm{cable,LV}} = 3(839.577584\,\mathrm{A})^2(0.010\,\Omega)
+$$
+</EquationBlock>
+</div>
+
+≈ 21,146.72 W = **21.15 kW**.
+
+### 4.16 kV system
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+P_{\mathrm{cable,MV}} = 3(121.092921\,\mathrm{A})^2(0.010\,\Omega)
+$$
+</EquationBlock>
+</div>
+
+≈ 439.90 W = **0.44 kW**.
+
+The ratio, with the resistance held equal, is:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+\frac{P_{\mathrm{cable,LV}}}{P_{\mathrm{cable,MV}}} = \left(\frac{I_{\mathrm{LV}}}{I_{\mathrm{MV}}}\right)^2 = \left(\frac{4160}{600}\right)^2 \approx 48.07
+$$
+</EquationBlock>
+</div>
+
+The calculated resistive cable loss is about 97.92% lower for the MV example at equal resistance. The 97.92% applies only to resistive cable loss under the equal-resistance assumption.
+
+In a real design, the two cable arrangements usually have different resistances. The generalized comparison is:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+\frac{P_{\mathrm{cable,MV}}}{P_{\mathrm{cable,LV}}} = \left(\frac{I_{\mathrm{MV}}}{I_{\mathrm{LV}}}\right)^2 \frac{R_{\mathrm{MV}}}{R_{\mathrm{LV}}}
+$$
+</EquationBlock>
+</div>
+
+For an example, if the MV arrangement had five times the effective phase resistance (0.050 Ω instead of 0.010 Ω), its calculated resistive loss would be about 2.20 kW rather than 0.44 kW. This is still an illustrative comparison, not an actual cable design.
+
+**Engineering takeaway:** higher voltage enables lower current. Actual cable losses depend on the selected conductors, length, resistance at operating temperature, frequency, load profile and harmonic content. Actual system efficiency additionally depends on motor, drive, transformer, filters, cooling and other auxiliary losses. There is no universal system-efficiency gain from choosing MV alone.
+
+## 6. Voltage drop and long motor cables
+
+For a balanced sinusoidal three-phase circuit, a common first-order approximation for a lagging load is:
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+\Delta V_{\mathrm{LL}} \approx \sqrt{3}\,I_{\mathrm{L}}\left(R_{\mathrm{phase}}\cos\phi + X_{\mathrm{phase}}\sin\phi\right)
+$$
+</EquationBlock>
+</div>
+
+<div class="note22-equation">
+<EquationBlock>
+$$
+\Delta V_{\%} \approx 100\frac{\Delta V_{\mathrm{LL}}}{V_{\mathrm{LL}}}
+$$
+</EquationBlock>
+</div>
+
+Where <span>R<sub>phase</sub></span> and <span>X<sub>phase</sub></span> are the effective series resistance and reactance for the complete one-way run per phase at the frequency considered. For the same impedance and PF, a higher voltage and lower current reduce both absolute and percentage fundamental voltage drop.
+
+This formula is not a complete PWM motor-cable model. VFD-fed cables also need evaluation of motor-terminal peak voltage, reflected waves, rise time, cable capacitance, common-mode voltage, insulation and any output-filter requirements. A conventional voltage-drop calculation does not determine maximum allowable VFD cable length. Follow the exact drive and motor manufacturer limits, including any required filter or special cable provisions.
+
+## 7. Is a medium-voltage VFD simply a larger low-voltage VFD?
+
+Not necessarily. Both regulate motor speed and torque by controlling the electrical output supplied to the motor, but the power conversion architecture may differ.
+
+Many conventional LV drives use a rectifier, DC link and two-level PWM inverter. MV drives may use multilevel voltage-source architectures (such as cascaded H-bridge power cells or neutral-point-clamped topologies) or other converter designs. In a cascaded H-bridge example, isolated power cells are connected in series per phase to synthesize a multilevel output voltage. Some designs also use multi-winding phase-shifting input transformers to reduce characteristic input harmonics.
+
+These architectures can provide advantages such as smaller individual voltage steps, lower output voltage distortion or lower input current distortion, depending on the particular design. They are not guaranteed simply by the MV voltage rating. LV drives can also use advanced input and output topologies. A multilevel drive does not automatically eliminate motor insulation stress, bearing currents, harmonics or the need to assess output filters. Consult the actual drive documentation. Manufacturer product literature illustrates the diversity of available MV drive designs <a href="#ref-3">[3]</a> <a href="#ref-4">[4]</a>.
+
+**Keep input and output behavior separate:** input harmonics, grid-side power factor and supply current depend on the input topology, supply voltage, load and conversion efficiency. They cannot be obtained by substituting the motor PF into the grid-side power calculation. The 840 A and 121 A in this note are motor-side estimates, not grid-side VFD input current ratings.
+
+## 8. What does medium voltage add to the engineering scope?
+
+<EngineeringTable number="4" caption="Typical engineering considerations by voltage class" scrollLabel="Typical engineering considerations by voltage class">
+  <thead>
+    <tr><th scope="col">Design consideration</th><th scope="col">Typical LV approach</th><th scope="col">Typical MV considerations</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Current for equal power</th><td>Higher</td><td>Lower at the higher motor voltage</td></tr>
+    <tr><th scope="row">Cabling</th><td>High-current conductors and possible parallel runs</td><td>Lower current; voltage-class cable, shielding and specialized terminations</td></tr>
+    <tr><th scope="row">Distribution</th><td>High ampere ratings may dominate</td><td>Lower ampere ratings on MV side; voltage-class switchgear and protection</td></tr>
+    <tr><th scope="row">Insulation</th><td>LV insulation coordination</td><td>MV insulation coordination, clearances and partial-discharge considerations where applicable</td></tr>
+    <tr><th scope="row">Drive topology</th><td>Often two-level PWM; alternatives available</td><td>Multilevel and other converter architectures, model dependent</td></tr>
+    <tr><th scope="row">Maintenance</th><td>Often familiar LV components and skills</td><td>Specialized training, qualified service, spare parts and procedures</td></tr>
+    <tr><th scope="row">Initial cost</th><td>Often favorable at lower power</td><td>May be higher; installation savings can offset equipment costs</td></tr>
+    <tr><th scope="row">Total system efficiency</th><td>Depends on actual design and duty</td><td>Depends on actual design and duty, not voltage alone</td></tr>
+  </tbody>
+</EngineeringTable>
+
+MV systems also require a suitable protection and grounding design, appropriate isolation/interlocks and equipment-specific safe work procedures. Assess available fault current, fault-clearing time, arc-flash hazards, insulation withstand, motor protection, cable protection, commissioning, service access and the availability of qualified personnel. Lower normal load current does not imply lower fault energy or a safer system. Local rules, equipment approvals and manufacturer documentation govern the final design. This note is not an installation, live-work or protection-settings procedure.
+
+## 9. When should we consider moving from LV to MV?
+
+There is no universal horsepower threshold. The voltage already available at the facility, motor rating, duty, feeder length, equipment availability and lifecycle cost determine the answer. A high-power motor located next to an existing LV distribution system may have a different optimum solution from an equally rated motor hundreds of metres away at a site with an established MV network.
+
+For preliminary screening, compare the motor, VFD, any transformers, switchgear, protection and grounding, cables and terminations, cooling and space, harmonic mitigation, installation, commissioning, expected energy losses, spare parts, downtime and qualified maintenance costs for both complete systems. Evaluate the actual load profile, not just rated horsepower. Consider redundancy and process criticality for the application. Do not use the illustrative current table as an automatic LV/MV selection rule.
+
+## 10. Final engineering takeaway
+
+**Same mechanical power. Different current.**
+
+For the illustrative 1,000 HP motor comparison:
+
+- 600 V: approximately <strong class="note22-accent">840 A</strong>.
+- 4.16 kV: approximately <strong class="note22-accent">121 A</strong>.
+- Current reduction: <strong class="note22-accent">85.6%</strong> under equal PF and efficiency assumptions.
+
+The main advantage of a medium-voltage drive system is the ability to transmit high power at much lower current. The best engineering decision is not necessarily the highest voltage; it is the voltage class and drive system that satisfy the technical, safety, reliability and economic requirements of the application.
+
+**Choose the system, not just the voltage.**
+
+— ARTPHASE
+
+### Related engineering notes
+
+- [Long Motor Cables: What Happens to VFD Motor-Terminal Voltage?](/engineering-notes/vfd-motor-cable-reflected-wave-dvdt-filter/)
+- [VFD Motor Cable-Length Rules: When Do You Need an Output Reactor, dV/dt Filter, or Sine-Wave Filter?](/engineering-notes/vfd-motor-cable-filter-selection/)
+- [How an Active Harmonic Filter Cancels VFD Harmonics](/engineering-notes/how-active-harmonic-filter-cancels-vfd-harmonics/)
+
+<ReferenceList title="References">
+  <li id="ref-1"><a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST, Guide to the SI, Appendix B.8 — Factors for Units Listed Alphabetically</a>. Mechanical horsepower conversion; the calculations use the rounded engineering value 746 W/HP to match the approved animation.</li>
+  <li id="ref-2"><a href="https://new.abb.com/news/detail/93816/factors-for-selecting-a-low-or-medium-voltage-electric-motor">ABB, Factors for Selecting a Low- or Medium-Voltage Electric Motor, August 9, 2022</a>. Background on cable runs, equipment costs and motor selection.</li>
+  <li id="ref-3"><a href="https://www.abb.com/global/en/areas/motion/drives/medium-voltage-ac-drives/acs580">ABB, ACS580MV medium voltage drives</a>. Example of a commercially available MV drive family; not a product recommendation or source of the numerical examples.</li>
+  <li id="ref-4"><a href="https://www.abb.com/gb/en/areas/motion/drives/medium-voltage-ac-drives">ABB, Medium Voltage Drives — product portfolio</a>. Examples of different MV drive families.</li>
+</ReferenceList>
+
+All worked calculations above are original illustrative calculations using the stated assumptions. Manufacturer references provide application context, not guaranteed performance for the worked example. No manufacturer endorsement is implied.
+
+*Engineering reference only. Not a substitute for equipment nameplate data, manufacturer instructions, project-specific calculations, applicable codes or qualified engineering review.*

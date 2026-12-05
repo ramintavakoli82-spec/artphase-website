@@ -1,0 +1,51 @@
+.note22-accent {
+  color: #a02d26;
+}
+
+.note22-media .engineering-note-animation.portrait {
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.note22-transcript {
+  border-block: 1px solid var(--line);
+  padding-block: 0.8rem;
+}
+
+.note22-transcript summary {
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.prose .table-scroll[tabindex]:focus-visible,
+.note22-transcript summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.prose .table-scroll[tabindex] th[scope="row"] {
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .note22-media .engineering-note-animation figcaption,
+  .note22-media .video-fallback-links {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+
+  .note22-equation .katex {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 360px) {
+  .note22-equation .equation-block {
+    padding-inline: 6px;
+  }
+
+  .note22-equation .katex {
+    font-size: 0.97em;
+  }
+}

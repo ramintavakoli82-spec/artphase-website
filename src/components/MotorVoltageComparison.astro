@@ -1,0 +1,145 @@
+---
+const fields = [
+  { name: 'hp', label: 'Motor shaft output (HP)', value: 1000, min: 1, max: 50000 },
+  { name: 'vLV', label: 'LV motor voltage (V)', value: 600, min: 0 },
+  { name: 'pf', label: 'Shared motor power factor', value: 0.90, min: 0, max: 1 },
+  { name: 'efficiency', label: 'Shared motor efficiency (%)', value: 95, min: 0, max: 100 },
+  { name: 'rLV', label: 'LV phase resistance (mΩ)', value: 10, min: 0 },
+  { name: 'rMV', label: 'MV phase resistance (mΩ)', value: 10, min: 0 },
+];
+---
+
+<section class="comparison" aria-labelledby="motor-comparison-title" data-motor-comparison hidden>
+  <h3 id="motor-comparison-title">Compare motor voltages</h3>
+  <p>Both motors use the same power factor and efficiency. Enter nominal motor-side line-to-line RMS voltages and effective one-way phase resistances. Use the results for comparison only.</p>
+  <form novalidate>
+    <div class="fields">
+      {fields.slice(0, 2).map(({ name, label, value, min, max }) => (
+        <label>{label}
+          <input type="number" name={name} value={value} min={min} max={max} required step="any" />
+        </label>
+      ))}
+      <label>MV motor voltage (V)
+        <select name="vMV">
+          {[2300, 3300, 4160, 6600, 11000].map(voltage => (
+            <option value={voltage} selected={voltage === 4160}>{voltage.toLocaleString('en-CA')}</option>
+          ))}
+        </select>
+      </label>
+      {fields.slice(2).map(({ name, label, value, min, max }) => (
+        <label>{label}
+          <input type="number" name={name} value={value} min={min} max={max} required step="any" />
+        </label>
+      ))}
+    </div>
+    <button type="reset">Reset comparison</button>
+    <p data-input-error role="status" hidden>Enter valid values for each field. Voltage, power factor and efficiency must be greater than zero.</p>
+    <div class="results" role="status">
+      <p data-shaft></p>
+      <div class="current">
+        <strong data-lv></strong>
+        <div class="bar-track" aria-hidden="true"><div class="bar" data-lv-bar></div></div>
+        <strong data-mv></strong>
+        <div class="bar-track" aria-hidden="true"><div class="bar" data-mv-bar></div></div>
+      </div>
+      <p data-current-change></p>
+      <p data-losses></p>
+      <p data-loss-change></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  type Inputs = { hp: number; vLV: number; vMV: number; pf: number; efficiency: number; rLV: number; rMV: number };
+
+  function calculateComparison({ hp, vLV, vMV, pf, efficiency, rLV, rMV }: Inputs) {
+    if (![hp, vLV, vMV, pf, efficiency, rLV, rMV].every(Number.isFinite) ||
+      hp <= 0 || vLV <= 0 || vMV <= 0 || pf <= 0 || pf > 1 ||
+      efficiency <= 0 || efficiency > 100 || rLV < 0 || rMV < 0) return null;
+
+    const shaftW = hp * 746;
+    const motorKVA = shaftW / (efficiency / 100) / pf / 1000;
+    const currentLV = motorKVA * 1000 / (Math.sqrt(3) * vLV);
+    const currentMV = motorKVA * 1000 / (Math.sqrt(3) * vMV);
+    const lossLV = 3 * currentLV ** 2 * rLV / 1e6;
+    const lossMV = 3 * currentMV ** 2 * rMV / 1e6;
+    const currentChange = 100 * (1 - currentMV / currentLV);
+    const lossChange = lossLV === 0 ? null : 100 * (1 - lossMV / lossLV);
+
+    if (![currentLV, currentMV, lossLV, lossMV, currentChange, lossChange ?? 0].every(Number.isFinite)) return null;
+    return { shaftKW: shaftW / 1000, currentLV, currentMV, lossLV, lossMV, currentChange, lossChange };
+  }
+
+  const describeChange = (quantity: string, change: number) => {
+    if (change === 0) return `${quantity} is equal.`;
+    return `MV ${quantity.toLowerCase()} ${change > 0 ? 'reduction' : 'increase'}: ${Math.abs(change).toFixed(1)}%.`;
+  };
+
+  for (const section of document.querySelectorAll<HTMLElement>('[data-motor-comparison]')) {
+    const form = section.querySelector('form')!;
+    const results = section.querySelector<HTMLElement>('.results')!;
+    const error = section.querySelector<HTMLElement>('[data-input-error]')!;
+    const write = (key: string, value: string) => {
+      results.querySelector<HTMLElement>(`[data-${key}]`)!.textContent = value;
+    };
+    const update = () => {
+      const data = new FormData(form);
+      const keys = ['hp', 'vLV', 'vMV', 'pf', 'efficiency', 'rLV', 'rMV'] as const;
+      const inputs = Object.fromEntries(keys.map(key => [key, Number(data.get(key))])) as Inputs;
+      const value = form.checkValidity() ? calculateComparison(inputs) : null;
+      results.hidden = !value;
+      error.hidden = !!value;
+      if (!value) return;
+
+      write('shaft', `Motor shaft output: ${value.shaftKW.toFixed(2)} kW each.`);
+      write('lv', `LV motor line current: ${value.currentLV.toFixed(1)} A`);
+      write('mv', `MV motor line current: ${value.currentMV.toFixed(1)} A`);
+      write('current-change', describeChange('Current', value.currentChange));
+      write('losses', `Resistive cable loss: ${value.lossLV.toFixed(2)} kW LV · ${value.lossMV.toFixed(2)} kW MV.`);
+      write('loss-change', value.lossChange === null ? 'Cable-loss reduction: N/A (zero LV loss).' : describeChange('Cable loss', value.lossChange));
+      const largest = Math.max(value.currentLV, value.currentMV);
+      results.querySelector<HTMLElement>('[data-lv-bar]')!.style.width = `${100 * value.currentLV / largest}%`;
+      results.querySelector<HTMLElement>('[data-mv-bar]')!.style.width = `${100 * value.currentMV / largest}%`;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      update();
+    });
+    form.addEventListener('reset', () => queueMicrotask(update));
+    update();
+    section.hidden = false;
+  }
+</script>
+
+<style>
+  .comparison {
+    padding: clamp(1rem, 4vw, 1.5rem);
+    margin-block: 2rem 0;
+    border: 1px solid var(--line);
+    background: var(--soft);
+  }
+  h3 { margin: 0; }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.85rem;
+  }
+  label { display: grid; gap: 0.25rem; font: 600 0.85rem/1.4 Inter, sans-serif; }
+  input, select, button {
+    min-width: 0;
+    padding: 0.48rem 0.6rem;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    font: 1rem/1.35 Inter, sans-serif;
+  }
+  button { margin-top: 1rem; cursor: pointer; color: var(--blue); }
+  .current { display: grid; gap: 0.35rem; font: 0.9rem/1.4 Inter, sans-serif; }
+  .bar-track { background: #dbe5ed; height: 0.45rem; }
+  .bar { background: #a02d26; height: 100%; }
+  [data-mv-bar] { background: var(--ink); }
+  .results p:last-child { margin-bottom: 0; }
+  :is(input, select, button):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+</style>

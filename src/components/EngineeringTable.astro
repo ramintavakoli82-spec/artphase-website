@@ -1,4 +1,9 @@
 ---
-const { caption, number } = Astro.props;
+const { caption, number, scrollLabel } = Astro.props;
 ---
-<figure class="engineering-table"><figcaption><strong>Table {number}.</strong> {caption}</figcaption><div class="table-scroll"><table><slot /></table></div></figure>
+<figure class="engineering-table">
+  <figcaption><strong>Table {number}.</strong> {caption}</figcaption>
+  <div class="table-scroll" tabindex={scrollLabel ? 0 : undefined} role={scrollLabel ? 'region' : undefined} aria-label={scrollLabel}>
+    <table><slot /></table>
+  </div>
+</figure>
