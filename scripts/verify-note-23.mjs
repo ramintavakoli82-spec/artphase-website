@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { calcAltitudeTemperature, pressureStatus } from '../src/scripts/vfd-altitude-temperature.mjs';
 
@@ -126,6 +127,13 @@ for (const snippet of [
 ]) {
   assert(page.includes(snippet), `Generated page missing: ${snippet}`);
 }
-assert(!page.includes('data-engineering-video'), 'Unverified flashing video entered the public playback path');
+const mediaPath = 'images/engineering-notes/vfd-altitude-temperature-derating.mp4';
+for (const snippet of ['data-engineering-video', `src="/${mediaPath}"`, 'aria-describedby="note23-animation-caption"', 'poster="/images/engineering-notes/vfd-altitude-temperature-derating.svg"', 'Visual description']) {
+  assert(page.includes(snippet), `Generated page missing animation or its alternative: ${snippet}`);
+}
 
-console.log(`Verified Note #23: ${regressionCases.length} regression cases, ${checkedTableCells} table cells, monotonic/boundary/error/pressure checks, generated metadata, social preview and safe static-media fallback.`);
+const video = await readFile(join(root, 'dist', mediaPath));
+const hash = createHash('sha256').update(video).digest('hex');
+assert(hash === 'd485bea830f11b69de5f5e5dcde3a7c563782dfb82b65a77a3eaf3918bb60e9c', 'Built animation differs from the approved source');
+
+console.log(`Verified Note #23: ${regressionCases.length} regression cases, ${checkedTableCells} table cells, generated metadata, and byte-identical animation with a static alternative.`);

@@ -22,6 +22,7 @@ coverDisplay: false
 
 import Callout from '../../components/Callout.astro';
 import EngineeringTable from '../../components/EngineeringTable.astro';
+import EngineeringVideo from '../../components/EngineeringVideo.astro';
 import EquationBlock from '../../components/EquationBlock.astro';
 import ReferenceList from '../../components/ReferenceList.astro';
 import VfdAltitudeTemperatureCalculator from '../../components/VfdAltitudeTemperatureCalculator.astro';
@@ -38,10 +39,13 @@ Not necessarily. Altitude and cooling-air temperature must be considered togethe
 
 The 100 A rating is a normalized teaching example, not an identified ABB catalogue model. The current shown is the **available continuous motor-side output-current capacity**—not instantaneous measured current or current demanded by a motor. These examples isolate thermal altitude and temperature effects and assume no additional derating unless stated. Final selection depends on the exact type code, enclosure, ratings, duty and installation limits.
 
-<figure class="engineering-figure portrait">
-  <img src="/images/engineering-notes/vfd-altitude-temperature-derating.svg" alt="Three-condition comparison of a normalized VFD: 100 A at sea level and 40°C; 85 A at 2,500 m and 40°C; and 100 A at 2,500 m and 30°C." width="1080" height="1350" decoding="async" />
-  <figcaption><strong>Static comparison.</strong> A lower surrounding air temperature can offset the product-specific altitude penalty. This is a thermal screening result, not installation approval.</figcaption>
-</figure>
+<EngineeringVideo
+  src="/images/engineering-notes/vfd-altitude-temperature-derating.mp4"
+  poster="/images/engineering-notes/vfd-altitude-temperature-derating.svg"
+  alt="Silent animation comparing a normalized VFD's thermal current capacity at sea level and at 2,500 m, with surrounding air at 40°C and 30°C."
+  captionId="note23-animation-caption"
+  caption="A lower surrounding air temperature can offset the product-specific altitude penalty. This is a thermal screening result, not installation approval."
+/>
 
 <EngineeringTable number="1" caption="Accessible static comparison for the normalized 100 A example" scrollLabel="Static comparison of normalized thermal current capacity">
   <thead><tr><th scope="col">Installation condition</th><th scope="col">Combined factor</th><th scope="col">Available continuous output current</th></tr></thead>

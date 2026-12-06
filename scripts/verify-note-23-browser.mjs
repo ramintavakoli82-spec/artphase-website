@@ -84,12 +84,72 @@ for (const width of [1440, 768, 375, 320]) {
   assert(metrics.inputs === 5 && metrics.headings >= 13, `Required content missing at ${width}px: ${JSON.stringify(metrics)}`);
   assert(metrics.table.overflowX === 'auto' && metrics.chart.overflowX === 'auto', `Local scrolling missing at ${width}px`);
   const top = await screenshot(`${width}-top`);
+  const video = await evaluate(`(async () => {
+    const video = document.querySelector('[data-engineering-video]');
+    if (!video) throw new Error('Animation is missing');
+    video.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const deadline = performance.now() + 5000;
+    while (video.currentTime < .15 && !video.error && performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    const box = video.getBoundingClientRect();
+    const result = {
+      width: box.width, height: box.height, fits: box.left >= -1 && box.right <= innerWidth + 1,
+      videoWidth: video.videoWidth, videoHeight: video.videoHeight, duration: video.duration,
+      playing: !video.paused && video.currentTime >= .15, loop: video.loop,
+      controls: video.controls, inline: video.playsInline, muted: video.muted,
+      hasDescription: Boolean(video.getAttribute('aria-label') && document.getElementById(video.getAttribute('aria-describedby'))),
+      error: video.error?.message,
+    };
+    video.pause();
+    return result;
+  })()`, true);
+  assert(video.fits && Math.abs(video.height - video.width * 1.25) < 1, `Animation layout failed at ${width}px`);
+  assert(video.videoWidth === 1080 && video.videoHeight === 1350 && video.duration === 12, `Unexpected video dimensions or duration at ${width}px`);
+  assert(video.playing && video.loop && video.controls && video.inline && video.muted && video.hasDescription && !video.error,
+    `Animation playback failed at ${width}px: ${JSON.stringify(video)}`);
+  const playback = await screenshot(`${width}-video`);
   await evaluate(`document.querySelector('.note23-calculator').scrollIntoView({ block: 'center', behavior: 'instant' })`); await delay(100);
   const calculator = await screenshot(`${width}-calculator`);
   await evaluate(`document.querySelector('.note23-contour').scrollIntoView({ block: 'center', behavior: 'instant' })`); await delay(100);
   const contour = await screenshot(`${width}-contour`);
-  report.viewports[width] = { ...metrics, screenshots: { top, calculator, contour } };
+  report.viewports[width] = { ...metrics, video, screenshots: { top, calculator, contour, playback } };
 }
+
+await setViewport(375, 844);
+await navigate(`${pageUrl}?qa=video-loop`);
+const wrapped = await evaluate(`(async () => {
+  const video = document.querySelector('[data-engineering-video]');
+  video.currentTime = 11.7;
+  await video.play();
+  const deadline = performance.now() + 5000;
+  while ((video.seeking || video.currentTime > 1) && performance.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  return video.loop && !video.paused && !video.ended && video.currentTime < 1;
+})()`, true);
+assert(wrapped, 'Animation did not wrap to the start');
+
+await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+await navigate(`${pageUrl}?qa=reduced-motion`);
+const reducedMotion = await evaluate(`(async () => {
+  const video = document.querySelector('[data-engineering-video]');
+  video.scrollIntoView({ block: 'center', behavior: 'instant' });
+  await new Promise(resolve => setTimeout(resolve, 400));
+  const initiallyPaused = video.paused && video.currentTime === 0 && !video.loop;
+  const poster = await fetch(video.poster);
+  return { initiallyPaused, posterLoaded: poster.ok, hasControls: video.controls };
+})()`, true);
+assert(reducedMotion.initiallyPaused && reducedMotion.posterLoaded && reducedMotion.hasControls, 'Reduced-motion poster or controls failed');
+reducedMotion.posterScreenshot = await screenshot('375-reduced-motion-poster');
+const manualPlay = await evaluate(`(async () => {
+  const video = document.querySelector('[data-engineering-video]');
+  await video.play();
+  await new Promise(resolve => setTimeout(resolve, 350));
+  return !video.paused && !video.loop && video.currentTime > 0;
+})()`, true);
+assert(manualPlay, 'Manual playback failed under reduced motion');
+report.video = { wrapped, reducedMotion, manualPlay };
 
 await setViewport(375, 844); await navigate(`${pageUrl}?qa=interaction`);
 const interaction = await evaluate(`(() => {
