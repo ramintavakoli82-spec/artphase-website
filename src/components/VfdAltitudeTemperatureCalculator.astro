@@ -1,0 +1,153 @@
+<section class="note23-calculator" aria-labelledby="note23-calculator-title">
+  <div class="note23-calculator-heading">
+    <p class="eyebrow">Interactive thermal screening</p>
+    <h3 id="note23-calculator-title">Altitude and temperature derating calculator</h3>
+    <p>Educational ABB ACH580-01 combined-rule calculation only. It does not select a drive or approve an installation.</p>
+  </div>
+
+  <form id="note23-calculator-form" novalidate>
+    <div class="note23-input-grid">
+      <label>Rated continuous drive current <span class="unit">A</span>
+        <input id="note23-rated" name="rated" type="number" min="0.001" step="any" value="100" inputmode="decimal" required aria-describedby="note23-rated-error" />
+        <span class="field-error" id="note23-rated-error"></span>
+      </label>
+      <label>Installation elevation <span class="unit">m</span>
+        <input id="note23-altitude" name="altitude" type="number" min="0" max="4000" step="any" value="2500" inputmode="decimal" required aria-describedby="note23-altitude-error" />
+        <span class="field-error" id="note23-altitude-error"></span>
+      </label>
+      <label>Maximum surrounding cooling-air temperature <span class="unit">°C</span>
+        <input id="note23-temperature" name="temperature" type="number" min="20" max="40" step="any" value="30" inputmode="decimal" required aria-describedby="note23-temperature-error" />
+        <span class="field-error" id="note23-temperature-error"></span>
+      </label>
+      <label>Required continuous output current <span class="unit">A · optional</span>
+        <input id="note23-required" name="required" type="number" min="0.001" step="any" value="90" inputmode="decimal" aria-describedby="note23-required-error" />
+        <span class="field-error" id="note23-required-error"></span>
+      </label>
+      <label>Installation pressure, absolute <span class="unit">kPa · optional</span>
+        <input id="note23-pressure" name="pressure" type="number" min="0.001" step="any" inputmode="decimal" placeholder="Not checked" aria-describedby="note23-pressure-error note23-pressure-help" />
+        <span id="note23-pressure-help" class="field-help">Use site design pressure; the calculator does not infer pressure from altitude.</span>
+        <span class="field-error" id="note23-pressure-error"></span>
+      </label>
+    </div>
+  </form>
+
+  <div id="note23-form-status" class="form-status" role="alert" hidden>Correct the highlighted input values to calculate a result.</div>
+
+  <div id="note23-results" class="note23-results" aria-live="polite">
+    <div class="note23-current-result">
+      <span>Available continuous output current</span>
+      <strong><span data-result="available">100.0</span> A</strong>
+      <small>Combined thermal calculation; never above the nominal rating.</small>
+    </div>
+    <dl>
+      <div><dt>Altitude-only penalty at 40°C</dt><dd><span data-result="altitude-penalty">15.0</span> percentage points</dd></div>
+      <div><dt>Potential cold-air credit</dt><dd><span data-result="potential-credit">15.0</span> percentage points</dd></div>
+      <div><dt>Applied cold-air credit</dt><dd><span data-result="applied-credit">15.0</span> percentage points</dd></div>
+      <div><dt>Final combined thermal penalty</dt><dd><span data-result="net-penalty">0.0</span> percentage points</dd></div>
+      <div><dt>Combined thermal rating factor</dt><dd><span data-result="factor">1.000</span></dd></div>
+      <div><dt>Zero-derating temperature threshold</dt><dd><span data-result="threshold">30.00</span>°C</dd></div>
+      <div data-sizing-row><dt>Minimum nominal rating for required current</dt><dd><span data-result="minimum-rating">90.00</span> A</dd></div>
+    </dl>
+  </div>
+
+  <div class="note23-calculator-warnings" aria-live="polite">
+    <p data-warning="baseline"><strong>Always verify separately:</strong> pressure, grounding, PELV/isolation, enclosure, duty, switching/output frequency, cabinet cooling, motor and all other equipment ratings.</p>
+    <p data-warning="grounding" hidden><strong>Above 2,000 m:</strong> grounding configurations and PELV/isolation restrictions require explicit review. Some configurations are limited to 2,000 m.</p>
+    <p data-warning="pressure-altitude" hidden><strong>High-altitude pressure check:</strong> at or above 3,000 m, confirm actual absolute pressure against the stated 70–106 kPa operating range.</p>
+    <p data-warning="pressure-unknown"><strong>Pressure not checked:</strong> enter the site design pressure if known; no pressure suitability conclusion is made.</p>
+    <p data-warning="pressure-out" hidden><strong>Thermal calculation only — outside stated operating pressure range.</strong> The entered pressure is outside 70–106 kPa absolute.</p>
+    <p data-warning="pressure-in" hidden><strong>Pressure input is within 70–106 kPa.</strong> This is not an approval; all other installation conditions remain unverified.</p>
+  </div>
+</section>
+
+<script>
+  import { calcAltitudeTemperature, pressureStatus } from '../scripts/vfd-altitude-temperature.mjs';
+
+  const initializeNote23Calculator = () => {
+    const form = document.querySelector<HTMLFormElement>('#note23-calculator-form');
+    if (!form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
+
+    const field = (id: string) => document.querySelector<HTMLInputElement>(id)!;
+    const rated = field('#note23-rated');
+    const altitude = field('#note23-altitude');
+    const temperature = field('#note23-temperature');
+    const required = field('#note23-required');
+    const pressure = field('#note23-pressure');
+    const results = document.querySelector<HTMLElement>('#note23-results')!;
+    const status = document.querySelector<HTMLElement>('#note23-form-status')!;
+    const sizingRow = results.querySelector<HTMLElement>('[data-sizing-row]')!;
+
+    const setResult = (name: string, value: string) => {
+      const target = results.querySelector<HTMLElement>(`[data-result="${name}"]`);
+      if (target) target.textContent = value;
+    };
+
+    const setError = (input: HTMLInputElement, message: string) => {
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      const error = document.querySelector<HTMLElement>(`#${input.id}-error`);
+      if (error) error.textContent = message;
+      return !message;
+    };
+
+    const parseRequired = (input: HTMLInputElement, label: string, minimum: number, maximum?: number) => {
+      const raw = input.value.trim();
+      const value = Number(raw);
+      let message = '';
+      if (!raw) message = `${label} is required.`;
+      else if (!Number.isFinite(value)) message = `Enter a finite ${label.toLowerCase()}.`;
+      else if (value < minimum || (minimum > 0 && value === 0)) message = `${label} must be ${minimum === 0 ? 'at least 0' : 'greater than 0'}.`;
+      else if (maximum !== undefined && value > maximum) message = `${label} must not exceed ${maximum}.`;
+      setError(input, message);
+      return { value, valid: !message };
+    };
+
+    const update = () => {
+      const ratedValue = parseRequired(rated, 'Rated current', Number.MIN_VALUE);
+      const altitudeValue = parseRequired(altitude, 'Elevation', 0, 4000);
+      const temperatureValue = parseRequired(temperature, 'Temperature', 20, 40);
+
+      const requiredRaw = required.value.trim();
+      const requiredNumber = Number(requiredRaw);
+      const requiredValid = !requiredRaw || (Number.isFinite(requiredNumber) && requiredNumber > 0);
+      setError(required, requiredValid ? '' : 'Required current must be finite and greater than 0.');
+
+      const pressureRaw = pressure.value.trim();
+      const pressureState = pressureStatus(pressureRaw);
+      setError(pressure, pressureState === 'invalid' ? 'Pressure must be finite and greater than 0.' : '');
+
+      const valid = ratedValue.valid && altitudeValue.valid && temperatureValue.valid && requiredValid && pressureState !== 'invalid';
+      status.hidden = valid;
+      results.hidden = !valid;
+      if (!valid) return;
+
+      const result = calcAltitudeTemperature(altitudeValue.value, temperatureValue.value, ratedValue.value);
+      setResult('available', result.availableA.toFixed(1));
+      setResult('altitude-penalty', result.altitudePenaltyPP.toFixed(1));
+      setResult('potential-credit', result.potentialCreditPP.toFixed(1));
+      setResult('applied-credit', result.appliedCreditPP.toFixed(1));
+      setResult('net-penalty', result.netPenaltyPP.toFixed(1));
+      setResult('factor', result.factor.toFixed(3));
+      setResult('threshold', result.thresholdC.toFixed(2));
+      sizingRow.hidden = !requiredRaw;
+      if (requiredRaw) setResult('minimum-rating', (requiredNumber / result.factor).toFixed(2));
+
+      const toggle = (name: string, show: boolean) => {
+        const warning = document.querySelector<HTMLElement>(`[data-warning="${name}"]`);
+        if (warning) warning.hidden = !show;
+      };
+      toggle('grounding', altitudeValue.value > 2000);
+      toggle('pressure-altitude', altitudeValue.value >= 3000);
+      toggle('pressure-unknown', pressureState === 'unknown');
+      toggle('pressure-out', pressureState === 'out-of-range');
+      toggle('pressure-in', pressureState === 'in-range');
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    update();
+  };
+
+  initializeNote23Calculator();
+  document.addEventListener('astro:page-load', initializeNote23Calculator);
+</script>

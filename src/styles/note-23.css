@@ -1,0 +1,77 @@
+.note23-accent { color: #9f2f28; }
+
+.note23-safe-media {
+  margin: 2rem 0;
+  padding: 1.2rem 1.35rem;
+  border-left: 3px solid #9b5b14;
+  background: #fbf6ee;
+  font-family: Inter, sans-serif;
+  font-size: .92rem;
+}
+
+.note23-safe-media p { margin: .35rem 0; }
+.note23-safe-media strong { color: #743f0d; }
+
+.note23-calculator {
+  margin: 2.8rem 0;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  background: #f7fafc;
+  font-family: Inter, sans-serif;
+}
+
+.note23-calculator-heading h3 { margin: .2rem 0 .5rem; font-family: Georgia, serif; font-size: 1.55rem; }
+.note23-calculator-heading > p:last-child { margin-top: 0; color: var(--muted); }
+.note23-input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+.note23-input-grid label { display: grid; gap: .38rem; align-content: start; font-size: .84rem; font-weight: 700; color: var(--ink); }
+.note23-input-grid .unit { color: var(--muted); font-size: .75rem; font-weight: 500; }
+.note23-input-grid input { width: 100%; box-sizing: border-box; border: 1px solid #9cabb7; background: #fff; color: var(--ink); padding: .72rem .78rem; font: inherit; font-size: 1rem; }
+.note23-input-grid input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.note23-input-grid input[aria-invalid="true"] { border-color: #9f2f28; }
+.field-error { min-height: 1em; color: #8a211b; font-size: .76rem; font-weight: 600; }
+.field-help { color: var(--muted); font-size: .73rem; font-weight: 400; }
+.form-status { margin-top: 1rem; padding: .8rem; background: #fff0ee; color: #7d1d18; }
+
+.note23-results { margin-top: 1.4rem; }
+.note23-current-result { display: grid; gap: .2rem; padding: 1.2rem; background: #17222d; color: #fff; }
+.note23-current-result > span { font-size: .82rem; }
+.note23-current-result strong { font-family: Georgia, serif; font-size: clamp(2.3rem, 9vw, 4rem); line-height: 1; }
+.note23-current-result small { color: #d6e0e7; }
+.note23-results dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-top: 0; }
+.note23-results dl div { padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+.note23-results dl div:nth-child(odd) { border-right: 1px solid var(--line); }
+.note23-results dt { color: var(--muted); font-size: .76rem; }
+.note23-results dd { margin: .25rem 0 0; color: var(--ink); font-weight: 700; }
+.note23-calculator-warnings { margin-top: 1rem; font-size: .8rem; }
+.note23-calculator-warnings p { margin: .45rem 0; padding: .7rem .8rem; border-left: 3px solid #9b5b14; background: #fbf6ee; }
+
+.note23-chart-scroll { overflow-x: auto; }
+.note23-chart-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.note23-contour svg { display: block; min-width: 620px; width: 100%; height: auto; font-family: Inter, sans-serif; }
+.chart-background { fill: #f7fafc; stroke: #8fa0ad; }
+.no-derating-zone { fill: #e4f1ed; }
+.chart-grid path { fill: none; stroke: #d4dde3; stroke-width: 1; }
+.chart-contours path { fill: none; stroke: #334f66; stroke-width: 2.2; }
+.chart-labels text { fill: #334f66; font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.chart-points circle { fill: #9f2f28; stroke: #fff; stroke-width: 2; }
+.chart-points path { stroke: #9f2f28; stroke-dasharray: 5 4; }
+.chart-points text { fill: #7d211c; font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.chart-axes path { fill: none; stroke: #17222d; stroke-width: 1.5; }
+.chart-axes text { fill: #17222d; font-size: 12px; }
+
+.note23-boundary-list { font-family: Inter, sans-serif; font-size: .9rem; }
+
+@media (max-width: 650px) {
+  .note23-input-grid, .note23-results dl { grid-template-columns: 1fr; }
+  .note23-results dl div:nth-child(odd) { border-right: 0; }
+  .note23-calculator { margin-inline: -12px; border-inline: 0; }
+  .note23-current-result strong { font-size: 3rem; }
+  .note23-contour { margin-inline: -12px; }
+  .note23-contour figcaption { padding-inline: 12px; }
+}
+
+@media (max-width: 360px) {
+  .note23-current-result strong { font-size: 2.55rem; }
+  .note23-calculator { padding-inline: 12px; }
+}

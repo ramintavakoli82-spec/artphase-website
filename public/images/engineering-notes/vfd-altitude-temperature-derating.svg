@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+  <title id="title">VFD altitude and temperature derating comparison</title>
+  <desc id="desc">A normalized 100 amp drive is compared at sea level and at 2,500 metres. At 2,500 metres and 40 degrees Celsius it has 85 amps of thermal capacity; at 30 degrees Celsius the combined factor returns to 1.00 and 100 amps.</desc>
+  <rect width="1080" height="1350" fill="#f4f7f8"/>
+  <rect x="54" y="54" width="972" height="1242" rx="22" fill="#fff" stroke="#cad4db" stroke-width="3"/>
+  <text x="100" y="135" fill="#6f7f89" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4">ARTPHASE · ENGINEERING NOTE #23</text>
+  <text x="100" y="220" fill="#17222d" font-family="Georgia,serif" font-size="56" font-weight="700">Higher altitude.</text>
+  <text x="100" y="286" fill="#17222d" font-family="Georgia,serif" font-size="56" font-weight="700">Not always lower current.</text>
+  <line x1="100" y1="330" x2="980" y2="330" stroke="#d5dde2" stroke-width="3"/>
+  <g font-family="Arial,sans-serif">
+    <rect x="100" y="390" width="880" height="230" rx="18" fill="#edf3f7"/>
+    <text x="140" y="450" fill="#526773" font-size="25" font-weight="700">REFERENCE CONDITION</text>
+    <text x="140" y="510" fill="#17222d" font-size="38" font-weight="700">0 m · 40°C</text>
+    <text x="900" y="545" text-anchor="end" fill="#17222d" font-size="78" font-weight="700">100 A</text>
+    <text x="900" y="583" text-anchor="end" fill="#526773" font-size="22">normalized continuous rating</text>
+    <rect x="100" y="660" width="880" height="230" rx="18" fill="#fbf3f1" stroke="#d9a6a1" stroke-width="2"/>
+    <text x="140" y="720" fill="#8d302a" font-size="25" font-weight="700">ALTITUDE PENALTY AT 40°C</text>
+    <text x="140" y="780" fill="#17222d" font-size="38" font-weight="700">2,500 m · 40°C</text>
+    <text x="900" y="815" text-anchor="end" fill="#9f2f28" font-size="78" font-weight="700">85 A</text>
+    <text x="900" y="853" text-anchor="end" fill="#6f4a47" font-size="22">factor 0.85</text>
+    <rect x="100" y="930" width="880" height="230" rx="18" fill="#e7f2ee" stroke="#8db4a7" stroke-width="2"/>
+    <text x="140" y="990" fill="#266550" font-size="25" font-weight="700">COLDER SURROUNDING AIR</text>
+    <text x="140" y="1050" fill="#17222d" font-size="38" font-weight="700">2,500 m · 30°C</text>
+    <text x="900" y="1085" text-anchor="end" fill="#1f6d52" font-size="78" font-weight="700">100 A</text>
+    <text x="900" y="1123" text-anchor="end" fill="#3d6759" font-size="22">factor capped at 1.00</text>
+    <text x="100" y="1230" fill="#526773" font-size="22">Combined thermal screening only · Separate installation limits apply</text>
+  </g>
+</svg>

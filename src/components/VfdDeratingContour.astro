@@ -1,0 +1,34 @@
+<figure class="note23-contour engineering-figure" aria-labelledby="note23-contour-caption">
+  <div class="note23-chart-scroll" tabindex="0" role="region" aria-label="Altitude and temperature derating contour graph">
+    <svg viewBox="0 0 720 460" role="img" aria-labelledby="note23-chart-title note23-chart-desc">
+      <title id="note23-chart-title">Combined altitude and temperature thermal rating factors</title>
+      <desc id="note23-chart-desc">Temperature runs from 20 to 40 degrees Celsius and altitude from 1,000 to 4,000 metres. A triangular no-thermal-derating zone lies at cooler temperatures. Contours show factors from 1.00 to 0.80. At 2,500 metres, the factor is 1.00 at 30 degrees Celsius and 0.85 at 40 degrees Celsius.</desc>
+      <rect x="60" y="30" width="600" height="360" class="chart-background" />
+      <polygon points="60,30 60,390 660,390" class="no-derating-zone" />
+      <g class="chart-grid">
+        <path d="M60 30H660 M60 150H660 M60 270H660 M60 390H660" />
+        <path d="M60 30V390 M210 30V390 M360 30V390 M510 30V390 M660 30V390" />
+      </g>
+      <g class="chart-contours">
+        <path d="M60 30L660 390" /><path d="M160 30L660 330" /><path d="M260 30L660 270" /><path d="M360 30L660 210" /><path d="M460 30L660 150" />
+      </g>
+      <g class="chart-labels">
+        <text x="74" y="375">No combined thermal derating (factor capped at 1.00)</text>
+        <text x="555" y="338">1.00</text><text x="570" y="282">0.95</text><text x="585" y="226">0.90</text><text x="600" y="170">0.85</text><text x="615" y="116">0.80</text>
+      </g>
+      <g class="chart-points">
+        <circle cx="360" cy="210" r="7" /><circle cx="660" cy="210" r="7" />
+        <path d="M360 210H660" />
+        <text x="370" y="198">30°C · 1.00</text><text x="548" y="198">40°C · 0.85</text>
+      </g>
+      <g class="chart-axes">
+        <path d="M60 30V390H660" />
+        <text x="60" y="415" text-anchor="middle">20</text><text x="210" y="415" text-anchor="middle">25</text><text x="360" y="415" text-anchor="middle">30</text><text x="510" y="415" text-anchor="middle">35</text><text x="660" y="415" text-anchor="middle">40</text>
+        <text x="48" y="395" text-anchor="end">1,000</text><text x="48" y="275" text-anchor="end">2,000</text><text x="48" y="155" text-anchor="end">3,000</text><text x="48" y="35" text-anchor="end">4,000</text>
+        <text x="360" y="448" text-anchor="middle">Maximum surrounding air temperature (°C)</text>
+        <text transform="translate(16 210) rotate(-90)" text-anchor="middle">Installation altitude (m)</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="note23-contour-caption"><strong>Figure 1.</strong> ARTPHASE calculation based on ABB ACH580-01 Rev G, pp. 310–311. Thermal screening only; separate installation limits apply.</figcaption>
+</figure>

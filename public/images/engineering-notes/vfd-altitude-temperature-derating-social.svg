@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">VFD altitude and temperature derating</title>
+  <desc id="desc">At 2,500 metres, a normalized 100 amp VFD has 85 amps available at 40 degrees Celsius and 100 amps at 30 degrees Celsius under the illustrated combined thermal rule.</desc>
+  <rect width="1200" height="630" fill="#17222d"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#f8fafb"/>
+  <text x="92" y="110" fill="#657884" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">ARTPHASE · ENGINEERING NOTE #23</text>
+  <text x="92" y="190" fill="#17222d" font-family="Georgia,serif" font-size="54" font-weight="700">2,500 metres higher.</text>
+  <text x="92" y="252" fill="#17222d" font-family="Georgia,serif" font-size="54" font-weight="700">Still 100 amps. How?</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="92" y="312" width="470" height="190" rx="14" fill="#fbefed" stroke="#d9a6a1" stroke-width="2"/>
+    <text x="124" y="357" fill="#8d302a" font-size="21" font-weight="700">2,500 m · 40°C</text>
+    <text x="124" y="443" fill="#9f2f28" font-size="76" font-weight="700">85 A</text>
+    <text x="385" y="443" fill="#6f4a47" font-size="22">factor 0.85</text>
+    <rect x="638" y="312" width="470" height="190" rx="14" fill="#e5f2ed" stroke="#8db4a7" stroke-width="2"/>
+    <text x="670" y="357" fill="#266550" font-size="21" font-weight="700">2,500 m · 30°C</text>
+    <text x="670" y="443" fill="#1f6d52" font-size="76" font-weight="700">100 A</text>
+    <text x="948" y="443" fill="#3d6759" font-size="22">factor 1.00</text>
+    <text x="92" y="548" fill="#657884" font-size="18">Combined thermal calculation · Separate installation limits apply</text>
+  </g>
+</svg>

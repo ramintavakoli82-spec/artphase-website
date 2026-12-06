@@ -1,0 +1,294 @@
+---
+title: Higher Altitude Doesn't Always Mean Lower VFD Current...
+seoTitle: "VFD Altitude and Temperature Derating | ARTPHASE Engineering Note #23"
+noteNumber: 23
+subtitle: How Lower Ambient Temperatures Can Compensate for Altitude Derating in Variable Frequency Drives.
+description: "Can a VFD retain full rated output current at 2,500 m? Explore ABB ACH580-01 combined altitude and temperature derating, worked examples, installation limits and an interactive calculator."
+listingDescription: "Explore how lower surrounding air temperature can offset altitude-related thermal derating for an ABB ACH580-01, with worked examples and an interactive calculator."
+socialTitle: 2,500 metres higher. Still 100 amps. How?
+socialDescription: "A product-specific VFD example shows why altitude and surrounding cooling-air temperature must be evaluated together."
+publicationDate: 2026-12-06
+category: VFDs & Motors
+tags: [VFD, variable frequency drive, altitude derating, ambient temperature, cooling, drive sizing, ABB ACH580-01, thermal management, industrial power]
+readingTime: 18 min read
+draft: false
+coverImage: /images/engineering-notes/vfd-altitude-temperature-derating.svg
+listingImage: /images/engineering-notes/vfd-altitude-temperature-derating.svg
+socialImage: /images/engineering-notes/vfd-altitude-temperature-derating-social.png
+socialImageDimensions: { width: 1200, height: 630 }
+coverAlt: "Normalized VFD comparison: 100 A at sea level and 40°C, 85 A at 2,500 m and 40°C, and 100 A at 2,500 m and 30°C."
+coverDisplay: false
+---
+
+import Callout from '../../components/Callout.astro';
+import EngineeringTable from '../../components/EngineeringTable.astro';
+import EquationBlock from '../../components/EquationBlock.astro';
+import ReferenceList from '../../components/ReferenceList.astro';
+import VfdAltitudeTemperatureCalculator from '../../components/VfdAltitudeTemperatureCalculator.astro';
+import VfdDeratingContour from '../../components/VfdDeratingContour.astro';
+import '../../styles/note-23.css';
+
+## 1. The engineering question
+
+Imagine two identical air-cooled variable frequency drives (VFDs), each represented by a nominal continuous output current of 100 A at its reference conditions. One is installed at sea level, with surrounding air at 40°C. The other is installed 2,500 metres above sea level.
+
+Does the second drive necessarily need to be oversized because of altitude?
+
+Not necessarily. Altitude and cooling-air temperature must be considered together when the manufacturer provides a combined derating characteristic. For the specific ABB ACH580-01 model family and reference conditions discussed here, a simplified calculation illustrates how colder air can recover the current capacity lost to altitude.
+
+The 100 A rating is a normalized teaching example, not an identified ABB catalogue model. The current shown is the **available continuous motor-side output-current capacity**—not instantaneous measured current or current demanded by a motor. These examples isolate thermal altitude and temperature effects and assume no additional derating unless stated. Final selection depends on the exact type code, enclosure, ratings, duty and installation limits.
+
+<figure class="engineering-figure portrait">
+  <img src="/images/engineering-notes/vfd-altitude-temperature-derating.svg" alt="Three-condition comparison of a normalized VFD: 100 A at sea level and 40°C; 85 A at 2,500 m and 40°C; and 100 A at 2,500 m and 30°C." width="1080" height="1350" decoding="async" />
+  <figcaption><strong>Static comparison.</strong> A lower surrounding air temperature can offset the product-specific altitude penalty. This is a thermal screening result, not installation approval.</figcaption>
+</figure>
+
+<EngineeringTable number="1" caption="Accessible static comparison for the normalized 100 A example" scrollLabel="Static comparison of normalized thermal current capacity">
+  <thead><tr><th scope="col">Installation condition</th><th scope="col">Combined factor</th><th scope="col">Available continuous output current</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Sea level, 40°C</th><td>1.00</td><td>100 A</td></tr>
+    <tr><th scope="row">2,500 m, 40°C</th><td>0.85</td><td>85 A</td></tr>
+    <tr><th scope="row">2,500 m, 30°C</th><td>1.00</td><td>100 A</td></tr>
+  </tbody>
+</EngineeringTable>
+
+<p class="note23-safe-media"><strong>Visual description:</strong> An illustrative 100 A VFD at sea level and 40°C is compared with an identical normalized drive at 2,500 m. At 40°C, the upper drive's calculated continuous thermal current capacity decreases to 85 A. At the same elevation, reducing the surrounding cooling-air temperature to 30°C restores the combined thermal rating factor to 1.00, equivalent to 100 A. The illustration does not establish installation approval.</p>
+
+## 2. Why altitude matters
+
+Air-cooled drives dissipate losses from power semiconductors and other internal components through heat sinks and airflow. At higher elevations, atmospheric pressure generally decreases. At the same temperature, air density also decreases. If volumetric flow were equal, lower density would reduce the mass of air moving through the cooling system.
+
+The ideal-gas relationship for dry air is:
+
+<EquationBlock>
+$$
+\rho = \frac{p}{R_{air}T_{abs}}
+$$
+</EquationBlock>
+
+where $\rho$ is air density (kg/m³), $p$ is absolute pressure (Pa), $R_{air}$ is approximately 287.05 J/(kg·K), and $T_{abs}$ is absolute temperature (K).
+
+Air mass flow and a simplified steady-state air-side energy balance are:
+
+<EquationBlock>
+$$
+\dot m = \rho \dot V
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+\dot Q = \dot m c_p (T_{out}-T_{in})
+$$
+</EquationBlock>
+
+This is an explanatory bulk-air energy balance, not a VFD rating equation. Fan characteristics, pressure losses, airflow distribution, heat-sink geometry, convection, component limits and electrical losses all matter. Volumetric flow is not guaranteed to remain constant as density changes. A density change cannot be converted directly into the same percentage current derating.
+
+## 3. Why lower temperature can help
+
+Cooler air entering the drive generally creates more thermal headroom between the incoming air and maximum permissible component temperatures. A manufacturer can quantify how that headroom compensates for elevation through tested or validated product-specific rating rules.
+
+Cold air does not restore atmospheric pressure, remove all altitude effects or permit the current to exceed the nominal rating. Thermal recovery and electrical suitability are separate questions.
+
+## 4. Manufacturer reference: ABB ACH580-01
+
+The engineering basis is ABB, *ACH580-01 drives Hardware manual*, document **3AXD50000044839, Rev G, effective 2025-06-25**, printed pages **304–311** and **379–381**. The combined correction appears under “Altitude and surrounding air temperature” on p. 310 and in the graph on p. 311 <a href="#ref-1">[1]</a>.
+
+At 40°C, the manual specifies a reduction of one percentage point of rated output current for each 100 m above 1,000 m. Below 40°C, it permits the altitude penalty to be reduced by 1.5 percentage points for each 1°C reduction. The graph places 2,500 m and 30°C on the 1.00 factor boundary.
+
+The manual also gives independent-factor examples on pp. 304–306. Do not apply those factors in addition to the combined altitude-temperature factor for the same thermal effect. In particular, the independent-factor sizing example at 35°C does not take credit for cold-temperature recovery. This article uses the combined characteristic for an educational comparison; actual sizing that relies on recovery should use ABB DriveSize or written manufacturer confirmation <a href="#ref-2">[2]</a>. The formula below is not a universal standard or a claim about the internal DriveSize algorithm.
+
+## 5. Calculate the combined thermal derating
+
+Let $H$ be altitude above sea level (m), $T$ the maximum surrounding cooling-air temperature at the drive (°C), and $I_r$ the applicable nominal continuous output-current rating (A). $D_H$, $C_T$ and $D_{net}$ are percentage points; $k_{AT}$ is dimensionless.
+
+For this simplified representation, use only 0–4,000 m and 20–40°C, subject to every product environmental limit. Below 1,000 m, the altitude penalty is zero.
+
+<EquationBlock>
+$$
+D_H = \max\left(0,\frac{H-1000}{100}\right)
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+C_T = 1.5(40-T)
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+D_{net}=\max(0,D_H-C_T)
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+k_{AT}=1-\frac{D_{net}}{100}
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+I_{available,thermal}=I_r k_{AT}
+$$
+</EquationBlock>
+
+The 1.00 cap is essential: cooling credit can cancel the altitude penalty but cannot uprate the drive. For temperatures above 40°C, use the exact model and enclosure tables and the manufacturer's applicable combination method; do not extend this cold-air formula.
+
+### Example A — Sea level, 40°C
+
+$I_r=100$ A, $H=0$ m and $T=40$°C. Then $D_H=0$, $C_T=0$, $D_{net}=0$ and $k_{AT}=1.00$. **Available continuous output current: 100 A.**
+
+### Example B — 2,500 m, 40°C
+
+$D_H=(2500-1000)/100=15$ percentage points. $C_T=0$, so $D_{net}=15$ and $k_{AT}=0.85$. Available current is **85 A**.
+
+### Example C — 2,500 m, 30°C
+
+$D_H=15$ and $C_T=1.5(40-30)=15$ percentage points. Therefore $D_{net}=0$, $k_{AT}=1.00$ and available current is **100 A**. All electrical and environmental installation conditions still must be satisfied.
+
+### Examples D and E — Partial compensation and the 1.00 cap
+
+At 2,500 m and 35°C, $D_H=15$, $C_T=7.5$, $D_{net}=7.5$ and $k_{AT}=0.925$, giving **92.5 A**. At 1,500 m and 30°C, $D_H=5$ and $C_T=15$, but only 5 percentage points of credit can be applied. The result is **100 A, not 110 A**.
+
+### Example F — A 90 A duty at 2,500 m and 40°C
+
+<EquationBlock>
+$$
+I_{r,min}=\frac{I_{required}}{k_{AT}}=\frac{90}{0.85}=105.8823529\;\mathrm{A}
+$$
+</EquationBlock>
+
+Select an actual catalogue rating that meets or exceeds the requirement after considering duty class, voltage, switching frequency, overload capacity, motor power and all other limits. At 30°C, the same isolated combined rule gives 90 A. Neither number identifies an actual ABB catalogue model.
+
+<VfdAltitudeTemperatureCalculator />
+
+## 6. Comparison table
+
+For a normalized 100 A continuous rating, the entries are calculated available thermal current. They are not installation approval. Display values are rounded to one decimal place; calculations retain full precision.
+
+<EngineeringTable number="2" caption="Available continuous thermal current for a normalized 100 A rating" scrollLabel="Available current by altitude and surrounding air temperature">
+  <thead><tr><th scope="col">Altitude (m)</th><th scope="col">40°C</th><th scope="col">35°C</th><th scope="col">30°C</th><th scope="col">25°C</th><th scope="col">20°C</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0</th><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">500</th><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">1,000</th><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">1,500</th><td>95.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">2,000</th><td>90.0</td><td>97.5</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">2,500</th><td>85.0</td><td>92.5</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">3,000</th><td>80.0</td><td>87.5</td><td>95.0</td><td>100.0</td><td>100.0</td></tr>
+    <tr><th scope="row">3,500</th><td>75.0</td><td>82.5</td><td>90.0</td><td>97.5</td><td>100.0</td></tr>
+    <tr><th scope="row">4,000</th><td>70.0</td><td>77.5</td><td>85.0</td><td>92.5</td><td>100.0</td></tr>
+  </tbody>
+</EngineeringTable>
+
+<Callout type="warning" title="Table qualification">
+  <p>Rows at 3,500 m and 4,000 m illustrate the mathematical domain of the combined graph only. The manual also states an operating pressure range of 70–106 kPa absolute. Pressure must be checked independently, particularly above approximately 3,000 m. Some grounding configurations are limited to 2,000 m. A 100 A table entry is not authorization to install or operate there.</p>
+</Callout>
+
+## 7. The no-thermal-derating boundary
+
+For 1,000–4,000 m, set $D_H=C_T$ to find the approximate surrounding-air temperature threshold at which the altitude penalty is fully compensated:
+
+<EquationBlock>
+$$
+T_{threshold}=40-\frac{H-1000}{150}
+$$
+</EquationBlock>
+
+<EquationBlock>
+$$
+H_{threshold}=1000+150(40-T)
+$$
+</EquationBlock>
+
+These are rearrangements of a product-specific rule, not atmospheric lapse-rate equations. The altitude threshold is not an approved maximum site altitude.
+
+<VfdDeratingContour />
+
+<EngineeringTable number="3" caption="Text alternative for the zero-combined-thermal-derating boundary" scrollLabel="Temperature threshold by elevation">
+  <thead><tr><th scope="col">Elevation</th><th scope="col">Maximum surrounding air temperature for zero combined thermal derating (approx.)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1,000 m</th><td>40.00°C</td></tr>
+    <tr><th scope="row">1,500 m</th><td>36.67°C</td></tr>
+    <tr><th scope="row">2,000 m</th><td>33.33°C</td></tr>
+    <tr><th scope="row">2,500 m</th><td>30.00°C</td></tr>
+    <tr><th scope="row">3,000 m</th><td>26.67°C</td></tr>
+    <tr><th scope="row">3,500 m</th><td>23.33°C (graph only; pressure check essential)</td></tr>
+    <tr><th scope="row">4,000 m</th><td>20.00°C (graph only; pressure check essential)</td></tr>
+  </tbody>
+</EngineeringTable>
+
+The threshold is not expected outdoor temperature at each elevation. Use independently specified site design temperature and altitude; do not assume weather automatically supplies adequate cooling.
+
+## 8. A physical illustration—not a rating model
+
+Using the ideal-gas equation with assumed absolute pressures of 101.325 kPa at sea level and 74.7 kPa at 2,500 m gives the following illustrative dry-air densities. These are rounded standard-atmosphere assumptions, not measured site data.
+
+<EngineeringTable number="4" caption="Illustrative dry-air density calculation" scrollLabel="Illustrative air densities">
+  <thead><tr><th scope="col">Condition</th><th scope="col">Assumed pressure</th><th scope="col">Air temperature</th><th scope="col">Estimated dry-air density</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">0 m</th><td>101.325 kPa</td><td>40°C</td><td>1.127 kg/m³</td></tr>
+    <tr><th scope="row">2,500 m</th><td>74.700 kPa</td><td>40°C</td><td>0.831 kg/m³</td></tr>
+    <tr><th scope="row">2,500 m</th><td>74.700 kPa</td><td>30°C</td><td>0.858 kg/m³</td></tr>
+  </tbody>
+</EngineeringTable>
+
+Air at 2,500 m and 30°C remains less dense than the illustrative sea-level air at 40°C. Full thermal current recovery does not require density to return to its sea-level value; it reflects air properties and extra thermal headroom as captured in the manufacturer's characteristic. The bulk-air model does not independently prove the 100 A result.
+
+## 9. What changes inside a panel or MCC?
+
+The relevant temperature is the surrounding cooling air at the drive under its actual mounting arrangement. A weather report, outdoor design temperature, room average or enclosure surface temperature may not represent air entering the drive's cooling path.
+
+At a 2,500 m site with 30°C outdoor design air, an MCC thermal rise that produces 35°C at the drive changes the simplified factor to 0.925 and the normalized capacity to 92.5 A. At 40°C, it is 85 A. Account for the actual arrangement, heat loads, recirculation, clearances, filters, ventilation, air-conditioning or heat exchangers, solar gain, altitude airflow and worst credible coincident conditions. Flange mounting and separated cooling paths need their own temperature assessments.
+
+If cooling fails, assess safe operation against the resulting conditions. The drive does not necessarily adjust its rating in real time according to this illustrative equation, and a software current limit does not replace proper thermal design.
+
+## 10. Thermal recovery is not installation approval
+
+The combined correction addresses output-current thermal capacity only. ABB Rev G lists further constraints:
+
+- **Grounding and altitude:** pp. 379–381 list 0–4,000 m for specified symmetrically grounded TN-S, TT, ungrounded or symmetrically high-resistance grounded IT configurations, and 0–2,000 m for corner-grounded delta, midpoint-grounded delta and corner-grounded high-resistance IT configurations. Check the exact supply and every grounding/EMC instruction. ABB calls for consultation for special corner-grounded installations above 2,000 m.
+- **Atmospheric pressure:** p. 380 states 70–106 kPa absolute. At 4,000 m, a standard-atmosphere estimate is about 62 kPa, below that minimum. Do not ignore either limit; obtain ABB clarification for actual high-altitude projects.
+- **Electrical insulation, relay outputs and PELV:** review p. 137, pp. 250 and 254, and the p. 311 note for restrictions above 2,000 m. Cold air does not restore dielectric withstand or waive clearances and isolation requirements.
+- **Enclosure and temperature exceptions:** pp. 306–310 contain distinct rules for IP21/UL Type 1, IP55/UL Type 12 and IP66/UL Type 4X. Verify the exact type code and rating basis.
+- **Switching and output frequency:** pp. 311–314 describe additional corrections. For compatible independent factors, follow the prescribed cumulative multiplication. Do not multiply altitude/temperature factors again after using the combined correction. The manual distinguishes parameters 97.02 and 97.01.
+- **Motor and other equipment:** motors, reactors, filters, transformers, switchgear, contactors, cables, protective devices, fans and cabinet components each need their own altitude and temperature checks.
+- **Operating duty:** distinguish nominal continuous, light-duty and heavy-duty ratings, overload capability, maximum current and motor duty. Continuous-current derating does not redefine peak current or overload ratings.
+- **Humidity and contamination:** obey no-condensation, dust and corrosive-atmosphere restrictions. Colder air is not automatically suitable air.
+
+### What about installations below sea level?
+
+Higher absolute pressure at the same temperature can increase density, but the manual specifies nonnegative installation elevations and a finite pressure range. It does not authorize extrapolation below sea level or uprating. A hypothetical −500 m installation can exceed 106 kPa under standard-atmosphere assumptions. Obtain actual design pressure and manufacturer approval; this calculator intentionally has no negative-altitude mode.
+
+## 11. Practical engineering workflow
+
+1. Identify the exact VFD manufacturer, series, type code, voltage class, enclosure and required duty rating.
+2. Determine required continuous motor-side output current and overload requirements from motor and load data.
+3. Establish elevation, absolute pressure range, grounding system and worst-case surrounding cooling-air temperature at the drive.
+4. Apply the manufacturer's combined characteristic where available; otherwise follow its specified separate-factor procedure.
+5. Verify switching frequency, output frequency, other load/environment factors, cabinet cooling, motor constraints and installation approval separately.
+6. Select a catalogue model that meets every requirement and document assumptions. Use ABB DriveSize or written ABB confirmation when relying on cold-air recovery to avoid upsizing.
+
+## 12. Conclusion
+
+Higher elevation does not always require a reduction in nominal continuous drive output current. Under manufacturer-defined conditions, lower surrounding air temperature can offset altitude-related thermal derating.
+
+In this normalized ABB ACH580-01 example, 100 A at sea level and 40°C becomes 85 A at 2,500 m and 40°C, then returns to 100 A at 2,500 m and 30°C. That is a combined thermal calculation—not blanket installation approval.
+
+**Do not size a drive from altitude alone. Size it from actual operating conditions and the manufacturer's applicable ratings.**
+
+— ARTPHASE | Engineering Note #23
+
+## References
+
+<ReferenceList>
+  <li id="ref-1">ABB, <em>ACH580-01 drives Hardware manual</em>, document 3AXD50000044839, Rev G, EN, effective 2025-06-25. Printed pp. 304–311, 311–314, 137, 250, 254 and 379–381. <a href="https://library.e.abb.com/public/38b241dcc2b9485dbfb9558aea9c6b2a/3AXD50000044839_en_1_G_ACH580-01%20drives%200.75%20to%20250%20kW%2C%201%20to%20350%20hp%20hardware%20manual%20for%20frames%20R1-R9.pdf">Exact official Rev G PDF</a>; <a href="https://library.e.abb.com/public/6fa9d95fcdf44d2ba5df9b76d641d240/LinkList_ACH580-01.html">official ABB manual index</a>. The index may later point to a newer revision.</li>
+  <li id="ref-2">ABB, <a href="https://www.abb.com/global/en/areas/motion/digital-tools/drivesize">DriveSize—drive dimensioning tool</a>. ARTPHASE has not represented these educational examples as a completed DriveSize selection.</li>
+  <li id="ref-3">W3C Web Accessibility Initiative, <a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html">Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold</a>.</li>
+</ReferenceList>
+
+### Related engineering note
+
+For a separate motor-side current comparison across voltage classes, see <a href="/engineering-notes/same-power-different-current/">Engineering Note #22: Same 1,000 HP. Different Current.</a>
