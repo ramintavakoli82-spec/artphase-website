@@ -10,7 +10,7 @@ const paths = {
   social: join(root, 'public/images/engineering-notes/one-motor-fault-another-at-risk-social.png'),
   page: join(root, 'dist/engineering-notes/one-motor-fault-another-at-risk/index.html'),
   listing: join(root, 'dist/engineering-notes/index.html'),
-  sitemap: join(root, 'dist/sitemap-0.xml'),
+  sitemap: join(root, 'dist/sitemap.xml'),
   rss: join(root, 'dist/rss.xml'),
 };
 

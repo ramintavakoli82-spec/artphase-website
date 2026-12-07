@@ -11,7 +11,7 @@ const paths = {
   social: join(root, 'public/images/engineering-notes/vfd-altitude-temperature-derating-social.png'),
   page: join(root, 'dist/engineering-notes/vfd-altitude-temperature-derating/index.html'),
   listing: join(root, 'dist/engineering-notes/index.html'),
-  sitemap: join(root, 'dist/sitemap-0.xml'),
+  sitemap: join(root, 'dist/sitemap.xml'),
   rss: join(root, 'dist/rss.xml'),
 };
 
