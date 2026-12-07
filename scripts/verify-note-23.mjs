@@ -120,10 +120,11 @@ for (const [name, content] of Object.entries({ listing, sitemap, rss })) {
   assert(content.includes('vfd-altitude-temperature-derating'), `${name} omits Note #23`);
 }
 for (const snippet of [
-  '<title>VFD Altitude and Temperature Derating | ARTPHASE Engineering Note #23</title>',
+  '<title>VFD Altitude &amp; Temperature Derating Calculator | ARTPHASE</title>',
   'https://artphase.ca/engineering-notes/vfd-altitude-temperature-derating/',
   'property="og:type" content="article"', 'vfd-altitude-temperature-derating-social.png',
-  '"@type":"TechArticle"', 'note23-calculator-form', 'note23-contour-caption',
+  '"@type":"TechArticle"', '"@type":"VideoObject"', '"duration":"PT12S"',
+  'href="#vfd-derating-calculator"', 'note23-calculator-form', 'note23-contour-caption',
 ]) {
   assert(page.includes(snippet), `Generated page missing: ${snippet}`);
 }

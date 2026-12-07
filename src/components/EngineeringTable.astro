@@ -1,9 +1,10 @@
 ---
 const { caption, number, scrollLabel } = Astro.props;
+const captionId = `engineering-table-caption-${number}`;
 ---
 <figure class="engineering-table">
-  <figcaption><strong>Table {number}.</strong> {caption}</figcaption>
-  <div class="table-scroll" tabindex={scrollLabel ? 0 : undefined} role={scrollLabel ? 'region' : undefined} aria-label={scrollLabel}>
-    <table><slot /></table>
+  <figcaption id={captionId}><strong>Table {number}.</strong> {caption}</figcaption>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={scrollLabel} aria-labelledby={scrollLabel ? undefined : captionId}>
+    <table aria-labelledby={captionId}><slot /></table>
   </div>
 </figure>

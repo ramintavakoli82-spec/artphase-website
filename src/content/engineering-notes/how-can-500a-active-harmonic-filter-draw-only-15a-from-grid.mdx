@@ -1,5 +1,7 @@
 ---
 title: How Can a 500A Active Harmonic Filter Draw Only ~15A from the Grid?
+seoTitle: "500 A Active Harmonic Filter: Why Draw Only 15 A?"
+seoDescription: "See how a 500 A active filter can inject about 496 A of harmonic compensation while drawing about 15 A of real input current in a worked 480 V example."
 subtitle: Compensation-current capability and real-power consumption describe two very different duties inside an active harmonic filter.
 description: A worked 480 V example explaining how a 500 A active harmonic filter can inject about 496 A of harmonic compensation while drawing only about 15 A of real input current for assumed internal losses.
 publicationDate: 2026-10-02
@@ -15,6 +17,7 @@ coverDisplay: false
 ---
 
 import Callout from '../../components/Callout.astro';
+import DeferredAnimation from '../../components/DeferredAnimation.astro';
 import EquationBlock from '../../components/EquationBlock.astro';
 
 ## The Key Distinction
@@ -28,13 +31,11 @@ This distinction is one of the most important concepts when understanding an Act
 In the example shown in the animation, we will use a large nonlinear VFD load and follow the current mathematically from the load side back toward the utility.
 
 <figure className="engineering-figure">
-  <img
+  <DeferredAnimation
     src="/images/engineering-notes/how-can-500a-active-harmonic-filter-draw-only-15a-from-grid.gif"
     alt="Animated one-line diagram and waveforms showing a 1600 A nonlinear VFD load, a 500 A modular active harmonic filter injecting approximately 496 A, and an approximately 1602 A grid current at less than 5 percent THDi."
-    width="1200"
-    height="622"
-    loading="eager"
-    decoding="async"
+    width={1200}
+    height={622}
   />
   <figcaption>Simplified illustrative example showing load current, AHF compensation current, and the resulting grid current. Values are not manufacturer performance data.</figcaption>
 </figure>

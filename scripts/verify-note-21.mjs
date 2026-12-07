@@ -74,7 +74,7 @@ for (const [name, content] of Object.entries({ listing, sitemap, rss })) {
 }
 
 const requiredGeneratedSnippets = [
-  '<title>One Motor Fault. Another at Risk? | ARTPHASE</title>',
+  '<title>Ground Faults in an Ungrounded 480 V Motor System | ARTPHASE</title>',
   `https://artphase.ca/engineering-notes/${slug}/`,
   'property="og:site_name" content="ARTPHASE"',
   'property="og:title" content="One Motor Fault. Another at Risk?"',

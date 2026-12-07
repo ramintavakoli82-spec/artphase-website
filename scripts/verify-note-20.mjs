@@ -31,7 +31,7 @@ assert(poster.subarray(1, 4).toString('ascii') === 'PNG', 'Reduced-motion poster
 
 const requiredSnippets = [
   'noteNumber: 20',
-  'seoTitle: The Hidden SCCR Trap | Reactors vs Passive Filters',
+  'seoTitle: "UL 508A SCCR: Line Reactors vs. Passive Filters"',
   'category: MCC & Control Panels',
   'coverDisplay: false',
   '/engineering-notes/available-fault-current-vs-sccr/',

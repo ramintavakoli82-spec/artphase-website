@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { noteAuthor, publisher } from '../config/seo';
 
 const focusAreas = [
   'Motor control and VFD applications',
@@ -19,8 +20,9 @@ const approachPoints = [
 ---
 
 <BaseLayout
-  title="About"
-  description="About ARTPHASE, an independent platform for practical industrial electrical engineering knowledge, investigations, calculations, and tools."
+  title="About ARTPHASE Engineering Notes"
+  description="Learn about ARTPHASE, its author Ramin Tavakoli, and the independent approach behind its industrial electrical engineering notes and tools."
+  structuredData={[noteAuthor, publisher]}
 >
   <header class="page-header shell about-header">
     <p class="eyebrow">About ARTPHASE</p>
@@ -34,6 +36,15 @@ const approachPoints = [
   </header>
 
   <div class="about-content shell">
+    <section class="about-section" id="ramin-tavakoli" aria-labelledby="about-author">
+      <div class="section-intro">
+        <p class="section-label">Author</p>
+        <h2 id="about-author">{noteAuthor.name}</h2>
+      </div>
+      <div class="section-copy">
+        <p>Ramin Tavakoli writes the ARTPHASE Engineering Notes, including worked investigations on motor drives, power quality, and industrial electrical design. The notes identify the assumptions and manufacturer sources used in each investigation where applicable.</p>
+      </div>
+    </section>
     <section class="about-section" aria-labelledby="about-focus">
       <div class="section-intro">
         <p class="section-label">Focus</p>

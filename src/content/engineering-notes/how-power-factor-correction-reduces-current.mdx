@@ -1,5 +1,7 @@
 ---
 title: Same 100 kW Load — Less Current After PFC? How?
+seoTitle: "How Power Factor Correction Reduces Line Current"
+seoDescription: "Compare source current before and after power factor correction on a 100 kW, 600 V load, and see why the load current stays the same."
 subtitle: How a shunt capacitor reduces source current while the unchanged inductive load keeps drawing the same current.
 description: See why correcting a 100 kW, 600 V load from 0.80 to 0.95 power factor reduces source current from 120.3 A to 101.3 A without changing the load current.
 publicationDate: 2026-10-23
@@ -15,6 +17,7 @@ coverDisplay: false
 ---
 
 import Callout from '../../components/Callout.astro';
+import DeferredAnimation from '../../components/DeferredAnimation.astro';
 import EngineeringTable from '../../components/EngineeringTable.astro';
 import EquationBlock from '../../components/EquationBlock.astro';
 
@@ -24,15 +27,14 @@ The real power is still 100 kW. The load itself has not changed. So where did th
 
 The answer is in the reactive-current path. The shunt capacitor supplies part of the load's reactive current locally, so less reactive current has to travel through the upstream source and conductors.
 
+Use the [power factor correction calculator](/calculations/power-factor-correction/) to estimate the theoretical capacitor kvar from the load power and the starting and target power factors.
+
 <figure className="engineering-figure medium">
-  <img
+  <DeferredAnimation
     src="/images/engineering-notes/how-power-factor-correction-reduces-current.gif"
     alt="Animated power factor correction example for a balanced 100 kW, 600 V three-phase inductive load. It compares the original 0.80 lagging condition with correction to 0.95 lagging and distinguishes load, capacitor, and source current."
-    width="648"
-    height="810"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
+    width={648}
+    height={810}
   />
   <figcaption>Power factor correction reduces the upstream source current while the unchanged inductive load continues to draw the same branch current.</figcaption>
 </figure>

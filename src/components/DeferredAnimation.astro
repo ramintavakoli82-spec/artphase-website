@@ -1,0 +1,63 @@
+---
+interface Props {
+  src: string;
+  playbackSrc?: string;
+  alt: string;
+  width: number;
+  height: number;
+  priority?: boolean;
+}
+
+const { src, playbackSrc = src, alt, width, height, priority = false } = Astro.props;
+const poster = src.replace(/\.gif$/, '-animation-still.webp');
+---
+
+<div class="deferred-animation" data-deferred-animation={playbackSrc}>
+  <img src={poster} data-animation-poster={poster} {alt} {width} {height}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+  <div class="video-fallback-links">
+    <button type="button" hidden>Play animation</button>
+    <a href={src}>Open the original animation</a>
+  </div>
+</div>
+
+<style>
+  button {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    padding: .3rem .6rem;
+  }
+</style>
+
+<script>
+  for (const player of document.querySelectorAll<HTMLElement>('[data-deferred-animation]')) {
+    const button = player.querySelector('button')!;
+    const image = player.querySelector<HTMLImageElement>('[data-animation-poster]')!;
+    const poster = image.dataset.animationPoster!;
+    const animation = player.dataset.deferredAnimation!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = false;
+
+    const stop = () => {
+      playing = false;
+      image.src = poster;
+      button.textContent = 'Play animation';
+    };
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (playing) {
+        stop();
+      } else {
+        playing = true;
+        image.src = animation;
+        button.textContent = 'Stop animation';
+      }
+    });
+    image.addEventListener('error', () => { if (playing) stop(); });
+    motion.addEventListener('change', ({ matches }) => { if (matches && playing) stop(); });
+  }
+</script>

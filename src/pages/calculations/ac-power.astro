@@ -4,6 +4,10 @@ import CalculationLayout from '../../layouts/CalculationLayout.astro';
 
 <CalculationLayout
   title="AC Power Triangle Calculator"
+  seoTitle="AC Power Triangle Calculator: kW, kVA & kvar"
+  seoDescription="Solve single-phase and three-phase AC power relationships among kW, kVA, kvar, power factor, voltage, and current."
+  example="For 80 kW at 0.80 lagging power factor, the calculator gives 100 kVA of apparent power and 60 kvar of inductive reactive power."
+  related={{ href: '/calculations/power-factor-correction/', text: 'Estimate the kvar needed for power factor correction' }}
   description="Solve common single-phase and three-phase AC power relationships using a practical set of known-value modes."
   formula={['S² = P² + Q²', 'PF = P / S']}
   note="Positive kvar represents lagging/inductive reactive power. Negative kvar represents leading/capacitive reactive power. Voltage is line-to-line for three-phase calculations and line voltage for single-phase calculations."

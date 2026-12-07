@@ -1,12 +1,17 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { breadcrumbs } from '../config/seo';
 import '../styles/calculations.css';
 
-const { title, description, eyebrow = 'Calculations', formula, note, noteId } = Astro.props;
+const { title, seoTitle, description, seoDescription, eyebrow = 'Calculations', formula, note, noteId, example, related } = Astro.props;
 const formulaLines = Array.isArray(formula) ? formula : formula ? [formula] : [];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={seoTitle ?? title} description={seoDescription ?? description} structuredData={[breadcrumbs([
+  { name: 'Home', url: '/' },
+  { name: 'Calculations', url: '/calculations/' },
+  { name: title, url: Astro.url.pathname },
+])]}>
   <header class="calculation-header shell">
     <a class="calculation-back" href="/calculations/">← All calculations</a>
     <p class="eyebrow">{eyebrow}</p>
@@ -34,6 +39,13 @@ const formulaLines = Array.isArray(formula) ? formula : formula ? [formula] : []
           <p id={noteId}>{note}</p>
         </section>
       )}
+      {example && (
+        <section>
+          <h2>Worked example</h2>
+          <p>{example}</p>
+        </section>
+      )}
+      {related && <p><a href={related.href}>{related.text}</a></p>}
     </aside>
   </div>
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 title: What Happens If We Don't Use a Shunt Contactor in a Passive Harmonic Filter?
+seoTitle: "Passive Harmonic Filters: When Use a Shunt Contactor?"
+seoDescription: "See how a passive filter can raise bus voltage at light VFD load and why a switched capacitor branch may be appropriate."
 subtitle: Why an energized capacitor branch can matter when the associated VFD slows down or stops.
 description: Learn how passive harmonic filters can cause bus-voltage rise at light VFD loading, and when a capacitor-branch contactor may be needed.
 publicationDate: 2026-10-16
@@ -15,19 +17,18 @@ coverDisplay: false
 ---
 
 import Callout from '../../components/Callout.astro';
+import DeferredAnimation from '../../components/DeferredAnimation.astro';
 import EngineeringTable from '../../components/EngineeringTable.astro';
 import ReferenceList from '../../components/ReferenceList.astro';
 
 **A passive harmonic filter may perform exceptionally well at full load. But what happens to its capacitor branch when the VFD slows down—or stops completely?**
 
 <figure class="engineering-figure">
-  <img
+  <DeferredAnimation
     src="/images/engineering-notes/passive-harmonic-filter-without-shunt-contactor.gif"
     alt="Animated three-phase passive harmonic filter schematic showing VFD loading decreasing from 100% to 0% while illustrative common-bus voltage increases from 480 V to 505 V, with the capacitor branch remaining connected."
-    width="1122"
-    height="1402"
-    decoding="async"
-    fetchpriority="high"
+    width={1122}
+    height={1402}
   />
   <figcaption>Illustrative operating scenario: reduced VFD loading with an energized passive filter capacitor branch may increase the common-bus voltage. Actual behavior depends on filter design, source impedance, and connected loads.</figcaption>
 </figure>
@@ -132,7 +133,6 @@ The capacitor branch remains connected throughout the operating sequence.
 As the drive loading decreases, the common-bus voltage is illustrated as follows:
 
 <EngineeringTable number="1" caption="Hypothetical VFD loading and common-bus voltage sequence shown in the animation">
-<table>
   <thead>
     <tr>
       <th>VFD Loading</th>
@@ -147,7 +147,6 @@ As the drive loading decreases, the common-bus voltage is illustrated as follows
     <tr><td>10%</td><td>498 V</td></tr>
     <tr><td>0% — VFD stopped</td><td>505 V</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 The animated diagram demonstrates this possible behavior.

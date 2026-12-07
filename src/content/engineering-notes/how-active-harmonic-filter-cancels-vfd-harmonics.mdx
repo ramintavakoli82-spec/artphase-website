@@ -1,5 +1,7 @@
 ---
 title: How an Active Harmonic Filter Cancels VFD Harmonics
+seoTitle: "How Active Harmonic Filters Cancel VFD Harmonics"
+seoDescription: "Follow current waveforms at the point of common coupling to see how an active harmonic filter offsets selected VFD harmonics."
 subtitle: A waveform-level example showing what the VFD creates, what the AHF injects, and what remains at the PCC.
 description: A practical waveform-level explanation of how a parallel active harmonic filter senses and injects selected harmonic currents so the upstream source sees the residual.
 publicationDate: 2026-09-18
@@ -9,6 +11,7 @@ tags: [VFD, AHF, active harmonic filter, harmonics, THDi, PCC, power quality]
 readingTime: 8 min read
 draft: false
 coverImage: /images/engineering-notes/how-active-harmonic-filter-cancels-vfd-harmonics.gif
+coverAnimation: { width: 1368, height: 2160 }
 coverAlt: Animated conceptual example comparing sinusoidal source voltage, distorted VFD current, active harmonic filter injected current, and the residual source current at the point of common coupling as compensation increases.
 coverCaption: Conceptual teaching example only — the waveforms and current values are not measured data from a specific AHF or VFD. “100%” is the full selected example compensation command, not perfect cancellation of every harmonic.
 ---
@@ -45,7 +48,6 @@ The fundamental current is fixed at **100 A** so the harmonic arithmetic is easy
 At the maximum example command, the AHF injects −15 A at the 5th, −8 A at the 7th, and −4 A at the 11th. The minus signs describe phase opposition relative to the corresponding VFD harmonics; they do not indicate that the AHF is returning the entire load current.
 
 <EngineeringTable number="1" caption="Selected harmonic-current components in the conceptual example">
-<table>
   <thead>
     <tr>
       <th>Component</th>
@@ -60,7 +62,6 @@ At the maximum example command, the AHF injects −15 A at the 5th, −8 A at th
     <tr><td>7th harmonic</td><td>10 A</td><td>−8 A</td><td>2 A</td></tr>
     <tr><td>11th harmonic</td><td>5 A</td><td>−4 A</td><td>1 A</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 For current total harmonic distortion, the individual harmonic RMS values are combined by root-sum-square and divided by the fundamental current:

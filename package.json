@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "verify:note19": "node scripts/verify-note-19.mjs",
     "verify:note20": "node scripts/verify-note-20.mjs",
     "verify:note20:browser": "node scripts/verify-note-20-browser.mjs",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "parse5": "7.3.0",
     "typescript": "^5.9.2"
   }
 }

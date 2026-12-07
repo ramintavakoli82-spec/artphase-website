@@ -1,5 +1,7 @@
 ---
 title: Same THDi, Different Neutral Current
+seoTitle: "Same THDi, Different Neutral Current: Why?"
+seoDescription: "Compare two three-phase, four-wire systems to see how triplen harmonics can yield different neutral currents at the same THDi."
 subtitle: Why the harmonic spectrum matters in a balanced 3-phase, 4-wire system.
 description: Why two 3-phase, 4-wire systems with the same THDi can produce very different neutral currents. A visual explanation of 3rd, 5th and 7th harmonics and triplen-harmonic accumulation.
 publicationDate: 2026-10-10
@@ -15,6 +17,7 @@ coverDisplay: false
 ---
 
 import Callout from '../../components/Callout.astro';
+import DeferredAnimation from '../../components/DeferredAnimation.astro';
 import EngineeringTable from '../../components/EngineeringTable.astro';
 import EquationBlock from '../../components/EquationBlock.astro';
 
@@ -29,13 +32,11 @@ In a balanced 3-phase, 4-wire system, that distinction matters. Non-triplen harm
 The animation below keeps **THDi fixed at 30%** while changing only the harmonic spectrum.
 
 <figure className="engineering-figure">
-  <img
+  <DeferredAnimation
     src="/images/engineering-notes/same-thdi-different-neutral-current.gif"
     alt="Animated comparison showing constant 30% current THD while the harmonic spectrum shifts from 5th and 7th harmonics toward 3rd harmonic, causing neutral RMS current to increase."
-    width="1080"
-    height="1350"
-    loading="eager"
-    decoding="async"
+    width={1080}
+    height={1350}
   />
   <figcaption>THDi remains fixed at 30%, but the neutral current changes dramatically as the harmonic spectrum shifts toward the 3rd harmonic.</figcaption>
 </figure>
@@ -155,7 +156,6 @@ This is a result for the stated spectrum and assumptions. It does **not** mean t
 ## Case A vs Case B
 
 <EngineeringTable number="1" caption="The same fundamental current and THDi with two different harmonic spectra">
-<table>
   <thead>
     <tr>
       <th>Quantity</th>
@@ -171,7 +171,6 @@ This is a result for the stated spectrum and assumptions. It does **not** mean t
     <tr><td>Neutral RMS at the illustrated endpoint</td><td>Approximately 0 A from the modeled balanced components</td><td>Approximately 90 A</td></tr>
     <tr><td>$I_N/I_{phase}$</td><td>Approximately 0</td><td>Approximately 0.86</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 > **Same THDi. Completely different neutral-current demand.**

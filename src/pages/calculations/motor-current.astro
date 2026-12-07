@@ -4,6 +4,10 @@ import CalculationLayout from '../../layouts/CalculationLayout.astro';
 
 <CalculationLayout
   title="Motor Current Calculator"
+  seoTitle="Motor Full-Load Current Calculator"
+  seoDescription="Estimate single-phase or three-phase RMS motor line current from shaft power, voltage, power factor, and efficiency."
+  example="A single-phase motor with 1 kW shaft output on a 250 V supply, 0.80 power factor, and 80% efficiency gives an estimated 6.25 A RMS line current."
+  related={{ href: '/engineering-notes/same-power-different-current/', text: 'Compare current for a 1,000 HP motor at 600 V and 4.16 kV' }}
   description="Estimate RMS motor line current from mechanical shaft/output power, supply voltage, power factor, and efficiency."
   formula={['Three-phase: I = Pout / (√3 × VLL × PF × η)', 'Single-phase: I = Pout / (V × PF × η)']}
   note="Entered hp or kW is mechanical shaft/output power. The result is an estimated RMS line current at the stated voltage, power factor, and efficiency; it is not a substitute for motor nameplate FLA."

@@ -12,14 +12,14 @@ const calculators = [
 ];
 ---
 
-<BaseLayout title="Calculations" description="Practical electrical engineering calculators for common design and application checks.">
+<BaseLayout title="Electrical Engineering Calculators" description="Use six engineering calculators for motor and transformer current, AC power, power factor correction, Ohm’s law, and unit conversions.">
   <header class="page-header shell calculation-hub-header">
     <p class="eyebrow">Engineering resources</p>
     <h1>Calculations</h1>
     <p>Practical electrical engineering calculators for common design and application checks.</p>
   </header>
 
-  <main class="calculations-hub shell">
+  <section class="calculations-hub shell" aria-label="Engineering calculators">
     <div class="calculator-card-grid">
       {calculators.map((calculator, index) => (
         <a class="calculator-card" href={calculator.href}>
@@ -34,6 +34,6 @@ const calculators = [
     <p class="calculations-disclaimer">
       These calculators are intended for engineering estimation and application checks. Final equipment selection and design should be verified against applicable codes, standards, manufacturer data, and project-specific requirements.
     </p>
-  </main>
+  </section>
 </BaseLayout>
 

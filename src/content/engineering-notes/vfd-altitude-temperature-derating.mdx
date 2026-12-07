@@ -1,6 +1,7 @@
 ---
 title: Higher Altitude Doesn't Always Mean Lower VFD Current...
-seoTitle: "VFD Altitude and Temperature Derating | ARTPHASE Engineering Note #23"
+seoTitle: "VFD Altitude & Temperature Derating Calculator"
+seoDescription: "Estimate ABB ACH580-01 thermal derating from altitude and cooling-air temperature. Try the calculator, compare worked examples, and check installation limits."
 noteNumber: 23
 subtitle: How Lower Ambient Temperatures Can Compensate for Altitude Derating in Variable Frequency Drives.
 description: "Can a VFD retain full rated output current at 2,500 m? Explore ABB ACH580-01 combined altitude and temperature derating, worked examples, installation limits and an interactive calculator."
@@ -18,6 +19,13 @@ socialImage: /images/engineering-notes/vfd-altitude-temperature-derating-social.
 socialImageDimensions: { width: 1200, height: 630 }
 coverAlt: "Normalized VFD comparison: 100 A at sea level and 40°C, 85 A at 2,500 m and 40°C, and 100 A at 2,500 m and 30°C."
 coverDisplay: false
+video:
+  name: ABB ACH580-01 VFD Altitude and Temperature Derating
+  description: A silent comparison of the continuous thermal current capacity of a normalized 100 A drive at sea level and at 2,500 m with 40°C and 30°C cooling air.
+  contentUrl: /images/engineering-notes/vfd-altitude-temperature-derating.mp4
+  thumbnailUrl: /images/engineering-notes/vfd-altitude-temperature-derating.svg
+  duration: PT12S
+  uploadDate: "2026-12-06"
 ---
 
 import Callout from '../../components/Callout.astro';
@@ -30,6 +38,10 @@ import VfdDeratingContour from '../../components/VfdDeratingContour.astro';
 import '../../styles/note-23.css';
 
 ## 1. The engineering question
+
+For the ABB ACH580-01 conditions in the hardware manual (3AXD50000044839, Rev G, pp. 310–311), a normalized 100 A drive has **85 A of available continuous output at 2,500 m and 40°C**. At the same elevation with **30°C cooling air at the drive**, the combined thermal calculation returns **100 A**. This comparison addresses thermal current capacity. Verify the exact drive, installation limits, grounding, and pressure separately.
+
+<a href="#vfd-derating-calculator">Use the ABB ACH580-01 VFD derating calculator</a> to estimate the combined thermal factor and available continuous output current from elevation, cooling-air temperature, and the applicable nominal current. The <a href="#example-f--a-90-a-duty-at-2500-m-and-40c">high-altitude sizing example</a> shows how to use the factor with a required load current.
 
 Imagine two identical air-cooled variable frequency drives (VFDs), each represented by a nominal continuous output current of 100 A at its reference conditions. One is installed at sea level, with surrounding air at 40°C. The other is installed 2,500 metres above sea level.
 
@@ -287,7 +299,7 @@ In this normalized ABB ACH580-01 example, 100 A at sea level and 40°C becomes 8
 
 ## References
 
-<ReferenceList>
+<ReferenceList heading={false}>
   <li id="ref-1">ABB, <em>ACH580-01 drives Hardware manual</em>, document 3AXD50000044839, Rev G, EN, effective 2025-06-25. Printed pp. 304–311, 311–314, 137, 250, 254 and 379–381. <a href="https://library.e.abb.com/public/38b241dcc2b9485dbfb9558aea9c6b2a/3AXD50000044839_en_1_G_ACH580-01%20drives%200.75%20to%20250%20kW%2C%201%20to%20350%20hp%20hardware%20manual%20for%20frames%20R1-R9.pdf">Exact official Rev G PDF</a>; <a href="https://library.e.abb.com/public/6fa9d95fcdf44d2ba5df9b76d641d240/LinkList_ACH580-01.html">official ABB manual index</a>. The index may later point to a newer revision.</li>
   <li id="ref-2">ABB, <a href="https://www.abb.com/global/en/areas/motion/digital-tools/drivesize">DriveSize—drive dimensioning tool</a>. ARTPHASE has not represented these educational examples as a completed DriveSize selection.</li>
   <li id="ref-3">W3C Web Accessibility Initiative, <a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html">Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold</a>.</li>
@@ -296,3 +308,5 @@ In this normalized ABB ACH580-01 example, 100 A at sea level and 40°C becomes 8
 ### Related engineering note
 
 For a separate motor-side current comparison across voltage classes, see <a href="/engineering-notes/same-power-different-current/">Engineering Note #22: Same 1,000 HP. Different Current.</a>
+
+For a separate estimate of motor **line current** from shaft power, use the <a href="/calculations/motor-current/">motor current calculator</a>. That estimate describes the load. Compare it with the available drive output capacity under the applicable rating conditions.

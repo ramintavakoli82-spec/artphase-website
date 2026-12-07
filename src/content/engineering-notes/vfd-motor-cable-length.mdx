@@ -1,5 +1,7 @@
 ---
 title: Same VFD. Same Motor. Why Does Cable Length Change the Voltage Stress?
+seoTitle: "How VFD Motor Cable Length Affects Voltage Stress"
+seoDescription: "Compare reflected-wave behavior on a 600 V drive at different cable lengths and see where reactors, dV/dt filters, and sine-wave filters fit."
 subtitle: How fast PWM edges, transmission-line behavior and reflected waves can make motor-terminal voltage different from drive-output voltage.
 description: A technical explanation of how motor-cable length changes reflected-wave behavior and insulation stress in a 600 V VFD system, with a practical comparison of output reactors, dv/dt filters and sine-wave filters.
 publicationDate: 2026-08-21
@@ -121,7 +123,6 @@ ABB also cautions that the result cannot be determined precisely from the drive 
 ## Variables That Control the Result
 
 <EngineeringTable number="1" caption="Parameters that influence motor-terminal voltage stress">
-<table>
   <thead><tr><th>Parameter</th><th>Why it matters</th></tr></thead>
   <tbody>
     <tr><td>Drive rise time</td><td>Faster edges contain more high-frequency content and make transmission-line effects relevant at shorter propagation intervals.</td></tr>
@@ -134,7 +135,6 @@ ABB also cautions that the result cannot be determined precisely from the drive 
     <tr><td>Installation conditions</td><td>Parallel cables, splices, junctions, cable trays, conduit, output contactors and routing can introduce discontinuities or change cable behavior.</td></tr>
     <tr><td>Line and DC-bus conditions</td><td>The launched pulse magnitude follows the drive's actual DC-link and switching state, not only the motor nameplate voltage.</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 Grounding deserves special attention. A low-impedance, high-frequency bonding and shield-termination scheme is required for EMC and bearing-current control, but it does not by itself eliminate differential-mode reflected-wave voltage at the motor. The drive manual's cable and grounding instructions remain part of the filter decision.
@@ -142,13 +142,11 @@ Grounding deserves special attention. A low-impedance, high-frequency bonding an
 ## Drive Output vs. Motor Terminals
 
 <EngineeringTable number="2" caption="Why measurement location matters">
-<table>
   <thead><tr><th>Location</th><th>What the waveform represents</th></tr></thead>
   <tbody>
     <tr><td>VFD output terminals</td><td>The inverter's launched PWM pulses plus any local interaction with returning waves and the output network.</td></tr>
     <tr><td>Motor terminals</td><td>The incident wave plus local reflections and ringing at the end of the installed cable.</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 An instrument connected at the drive cannot be assumed to report the motor-terminal peak. Conversely, measurements at a 600 V PWM motor circuit require probes, bandwidth, grounding technique, category rating and safety procedures suitable for the actual common-mode and differential-mode voltages. Probe or connection errors can create misleading ringing or expose personnel and equipment to serious hazards.
@@ -158,14 +156,12 @@ An instrument connected at the drive cannot be assumed to report the motor-termi
 The names **load reactor**, **dv/dt filter** and **sine-wave filter** describe different levels of output-waveform treatment. They are not interchangeable, and a product's allowed drive frames, currents, cable lengths, switching frequencies, output frequencies and enclosure arrangements must be verified in the applicable manuals.
 
 <EngineeringTable number="3" caption="Functional comparison of common VFD output treatments">
-<table>
   <thead><tr><th>Option</th><th>Typical location</th><th>Primary effect</th><th>Key limitations</th></tr></thead>
   <tbody>
     <tr><td>Load reactor</td><td>Series-connected at or near the VFD output, using a reactor specifically rated for PWM output duty.</td><td>Adds inductance, slows the edge and can increase the cable length over which a reflection develops fully.</td><td>Does not necessarily clamp the motor-terminal peak; adds voltage drop, loss, heat and space requirements, and can be ineffective when the installed cable remains electrically long relative to the modified rise time.</td></tr>
     <tr><td>dv/dt filter</td><td>At the VFD output or in a nearby enclosure, as specified by the filter and drive manufacturer.</td><td>A damped low-pass network increases rise time and reduces dv/dt and motor-terminal overshoot more deliberately than a reactor alone.</td><td>Does not produce a utility-quality sine wave; has model-specific current, frequency, cable, thermal and installation limits and may require drive parameter settings.</td></tr>
     <tr><td>Sine-wave filter</td><td>At the VFD output, normally close to the drive and installed with the prescribed cable and cooling clearances.</td><td>Attenuates the PWM carrier so the motor receives a waveform much closer to sinusoidal, greatly reducing fast-edge and reflected-wave excitation.</td><td>Larger, more expensive and more lossy; introduces voltage drop and resonance constraints; requires compatible drive control settings and limits on switching/output frequency and application type.</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 ### Load Reactor
@@ -234,7 +230,7 @@ Same VFD and same motor does not mean the same motor-terminal voltage. The insta
 
 ## References
 
-<ReferenceList>
+<ReferenceList heading={false}>
   <li id="ref-1"><a href="https://library.e.abb.com/public/e865480b4db243048bbee2541a3a2afc/Tech_Note_181_SelectingandApplyingOutputFilters.pdf" target="_blank" rel="noreferrer">[1] ABB Technical Note 181 — Selecting and Applying Output Filters: For use with ACS880 480 V and 600 V drives</a>, Rev. D.</li>
   <li id="ref-2"><a href="https://library.e.abb.com/public/fec1a7b62d273351c12571b60056a0fd/voltstress.pdf" target="_blank" rel="noreferrer">[2] ABB Technical Guide No. 102 — Effects of AC Drives on Motor Insulation</a>.</li>
   <li id="ref-3"><a href="https://library.e.abb.com/public/e5fce705dbd64d49a4cbd8510fb8df2d/EN_ACS880_Primary_FW_manual_W_A5.pdf" target="_blank" rel="noreferrer">[3] ABB — ACS880 Primary Control Program Firmware Manual</a>, sections on external dv/dt filter and sine-filter support.</li>

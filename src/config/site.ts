@@ -70,18 +70,18 @@ export const siteConfig = {
         items: [
           { label: 'Calculations', href: '/calculations/', activeMatch: 'prefix' as const },
           { label: 'References' },
-          { label: 'About', href: '/about' },
-          { label: 'Contact', href: '/contact' },
+          { label: 'About', href: '/about/' },
+          { label: 'Contact', href: '/contact/' },
         ],
       },
     ],
   },
 
   footerNavigation: [
-    { label: 'Engineering Notes', href: '/engineering-notes' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'Privacy', href: '/privacy' },
+    { label: 'Engineering Notes', href: '/engineering-notes/' },
+    { label: 'About', href: '/about/' },
+    { label: 'Contact', href: '/contact/' },
+    { label: 'Privacy', href: '/privacy/' },
   ],
 
   social: {

@@ -1,5 +1,7 @@
 ---
 title: Can Passive Harmonic Filters Be Paralleled?
+seoTitle: "Sizing Parallel Passive Harmonic Filters for VFDs"
+seoDescription: "Use an MTE Matrix AP example to review parallel passive filter sizing, derating, and design checks for a large VFD application."
 subtitle: How to size parallel passive filters for a large VFD without relying on nameplate arithmetic alone.
 description: Can passive harmonic filters be connected in parallel for large VFD applications? This example explains MTE Matrix AP parallel-filter sizing, derating, and practical design considerations.
 publicationDate: 2026-09-25
@@ -83,13 +85,11 @@ The lesson is broader than this example: **nameplate arithmetic alone is not eno
 MTE’s note gives a similar example for a system requiring **1270 A**. Two 636 A units appear to total 1272 A, but they fail after the required factor is applied. MTE instead shows two 786 A units.
 
 <EngineeringTable number="1" caption="MTE Matrix AP parallel-sizing example">
-<table>
   <thead><tr><th>Option</th><th>Nameplate Sum</th><th>Usable Rating at 90%</th><th>Result for 1270 A</th></tr></thead>
   <tbody>
     <tr><td>2 × 636 A</td><td>1272 A</td><td>1144.8 A</td><td><strong>Not sufficient</strong></td></tr>
     <tr><td>2 × 786 A</td><td>1572 A</td><td>1414.8 A</td><td><strong>Sufficient for current sizing</strong></td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 This comparison comes directly from MTE’s parallel-filter application guidance. “Sufficient” here addresses the parallel-filter current calculation only; it is not final approval of the complete installation.
@@ -152,7 +152,7 @@ That is below a 1600 A requirement, so the proposed bank is undersized.
 
 ## Reference
 
-<ReferenceList>
+<ReferenceList heading={false} id="references">
   <li><a href="https://mtecorp.com/wp-content/uploads/Matrix-AP-Recommendations-for-Paralleling-Filters-App-Note-rev.1.pdf">MTE Corporation — <em>Matrix AP Recommendations for Paralleling Filters</em></a> (official application note).</li>
 </ReferenceList>
 

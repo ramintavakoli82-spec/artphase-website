@@ -5,8 +5,8 @@ import NoteCard from '../../components/NoteCard.astro';
 import { engineeringNoteCategories } from '../../config/site';
 const notes = (await getCollection('notes', ({data})=>!data.draft)).sort((a,b)=>b.data.publicationDate.valueOf()-a.data.publicationDate.valueOf());
 ---
-<BaseLayout title="Engineering Notes | ARTPHASE" description="Technical notes on motor control, VFDs, power quality and industrial electrical design.">
-  <header class="page-header shell"><p class="eyebrow">Technical library</p><h1>Engineering Notes</h1><p>Practical investigations, calculations and design observations organized for reference.</p></header>
+<BaseLayout title="Industrial Electrical Engineering Notes" description="Browse worked engineering investigations on VFDs, harmonics, motor control, SCCR, and industrial electrical design.">
+  <header class="page-header shell"><p class="eyebrow">Technical library</p><h1>Engineering Notes</h1><p>Practical investigations, calculations and design observations organized for reference. <a href="/topics/">Browse engineering topics</a>.</p></header>
   <section class="library shell">
     <div class="filters"><label>Search notes<input id="note-search" type="search" placeholder="Search title, topic or tag…" /></label><div class="filter-buttons"><button class="active" data-filter="all">All</button>{engineeringNoteCategories.map(category=><button data-filter={category.slug} data-content-categories={JSON.stringify(category.contentCategories.map(value=>value.toLowerCase()))}>{category.label}</button>)}</div></div>
     <p id="empty-state" hidden></p><div class="notes-grid">{notes.map(note=><NoteCard note={note} />)}</div>

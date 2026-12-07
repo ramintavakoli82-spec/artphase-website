@@ -4,6 +4,10 @@ import CalculationLayout from '../../layouts/CalculationLayout.astro';
 
 <CalculationLayout
   title="Power Factor Correction Calculator"
+  seoTitle="Power Factor Correction & Capacitor kvar Calculator"
+  seoDescription="Estimate theoretical capacitor kvar from active power, existing lagging power factor, and target power factor for an inductive load."
+  example="For a 100 kW inductive load at 0.80 lagging power factor, a target of 1.00 gives a theoretical correction of 75 kvar."
+  related={{ href: '/engineering-notes/how-power-factor-correction-reduces-current/', text: 'See how power factor correction changes source current' }}
   description="This calculator assumes an inductive load with lagging power factor and estimates capacitive kvar required to improve the power factor."
   formula="Qc = P × [tan(cos⁻¹ PF1) − tan(cos⁻¹ PF2)]"
   note="This is a theoretical kvar requirement at the stated operating load. Final capacitor-bank selection should consider system voltage, harmonics, switching steps, resonance risk, and utility requirements."

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { publisher, website } from '../config/seo';
 ---
 
-<BaseLayout>
+<BaseLayout title="Industrial Electrical Engineering Notes & Tools" description="Explore practical industrial electrical engineering notes and calculators on VFDs, motor control, harmonics, and power-system design." structuredData={[website, publisher]}>
   <div class="portal-home shell">
     <section class="home-hero">
       <div class="hero-content">
@@ -16,7 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           electrical engineering.
         </p>
 
-        <a class="hero-button" href="/engineering-notes">
+        <a class="hero-button" href="/engineering-notes/">
           Explore Engineering Notes <span aria-hidden="true">→</span>
         </a>
       </div>

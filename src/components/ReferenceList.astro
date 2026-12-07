@@ -1,4 +1,7 @@
 ---
-const { title = 'References' } = Astro.props;
+const { title = 'References', heading = true, id = heading ? 'references' : undefined } = Astro.props;
 ---
-<section class="references"><h2 id="references">{title}</h2><ol><slot /></ol></section>
+<section class="references" id={heading ? undefined : id}>
+  {heading && <h2 id={id}>{title}</h2>}
+  <ol><slot /></ol>
+</section>

@@ -1,5 +1,7 @@
 ---
 title: "Single-Phase Input, Same Motor: Do You Need a Bigger VFD?"
+seoTitle: "Single-Phase Input on a Three-Phase VFD: Derating"
+seoDescription: "Follow a 240 V single-phase input and a 10.5 A motor example to separate input current from manufacturer-approved VFD derating."
 subtitle: "A 10.5 A motor, a 240 V single-phase supply, and the two different current checks behind drive upsizing."
 description: "Can a three-phase-input VFD run a 10.5 A motor from 240 V single-phase power? Follow the rectifier, DC link and inverter, then separate line current from manufacturer-approved drive derating."
 publicationDate: 2026-09-26
@@ -9,6 +11,10 @@ tags: [VFD, single-phase input, three-phase motor, drive derating, DC bus, input
 readingTime: 12 min read
 draft: false
 coverImage: /images/engineering-notes/single-phase-input-three-phase-vfd-derating.gif
+coverAnimation:
+  width: 1080
+  height: 1350
+  playbackSrc: /images/engineering-notes/single-phase-input-three-phase-vfd-derating-animation.webp
 coverAlt: Animated side-by-side comparison of three-phase and single-phase 240 V supplies feeding rectifier and DC-link stages, with both VFDs producing three-phase output for a 10.5 A motor.
 coverCaption: "Conceptual animation adapted from C J Cowie's PWM VFD Diagram (Wikimedia Commons, CC BY-SA 3.0). The 12.1 A and 19.2 A input-side labels are illustrative, not measured currents or verified product ratings; electrical paths and ripple are simplified."
 ---
@@ -100,14 +106,12 @@ In this example, **21 A means nominal *VFD output-current* capability before tha
 This is a **conditional worked example**, not an ABB part-number selection and not a rule for every three-phase-input drive. ABB's [single-phase application note](https://library.e.abb.com/public/610f2d332765615e85257d8d005c1475/LVD-EOTN71U-EN_REVA.pdf) gives a 50% case for one drive family, while its [comparison guide](https://library.e.abb.com/public/0c7d2044abf94581b007e2fdcbf61eef/ACS550_ACS580_Comparison_Guide_3AXD50000660681%20Rev%20C.pdf) explicitly says that rule **does not carry over unchanged** to another family. The current manufacturer's published single-phase output table takes priority over a generic division by two.
 
 <EngineeringTable number="1" caption="One 10.5 A motor; three different values to verify">
-<table>
   <thead><tr><th>Location</th><th>Number in this example</th><th>Meaning</th><th>Final check</th></tr></thead>
   <tbody>
     <tr><td>Motor / VFD output</td><td><strong>10.5 A</strong></td><td>Three-phase motor current used for continuous output selection.</td><td>Motor nameplate, voltage connection, actual load and overload duty.</td></tr>
     <tr><td>Single-phase supply / VFD input</td><td><strong>About 19 A</strong></td><td>Illustrative RMS input-current estimate under the stated power-factor and efficiency assumptions.</td><td>Published single-phase drive input current, source capability, wiring and protection requirements.</td></tr>
     <tr><td>Three-phase-input VFD, before derating</td><td><strong>At least 21 A output</strong>, only in the 50% example</td><td>Nominal output rating that would leave 10.5 A after the assumed derate.</td><td>Manufacturer approval and its *actual* single-phase continuous output and overload ratings.</td></tr>
   </tbody>
-</table>
 </EngineeringTable>
 
 ## A Practical Selection Sequence

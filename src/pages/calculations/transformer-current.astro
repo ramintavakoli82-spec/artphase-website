@@ -4,6 +4,10 @@ import CalculationLayout from '../../layouts/CalculationLayout.astro';
 
 <CalculationLayout
   title="Transformer Current Calculator"
+  seoTitle="Transformer Full-Load Current Calculator"
+  seoDescription="Calculate single-phase or three-phase transformer full-load current in amps from nameplate kVA and the voltage of the winding being checked."
+  example="On a 240 V winding of a 15 kVA single-phase transformer, the calculator gives a full-load current of 62.5 A."
+  related={{ href: '/engineering-notes/available-fault-current-vs-sccr/', text: 'See a separate worked example of available fault current at a panel' }}
   description="Calculate single-phase or three-phase transformer full-load current from nameplate kVA and voltage."
   formula={['Three-phase: I = kVA × 1000 / (√3 × VLL)', 'Single-phase: I = kVA × 1000 / V']}
   note="For three-phase systems, enter line-to-line voltage. For single-phase systems, enter line voltage."

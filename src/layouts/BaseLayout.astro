@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/extended.css';
 import { siteConfig } from '../config/site';
+import { noteAuthor } from '../config/seo';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 
@@ -29,8 +30,13 @@ const pageTitle = fullTitle ?? (
     ? siteConfig.title
     : `${title} | ARTPHASE`);
 
-const socialImage = image && siteConfig.domain ? new URL(image, siteConfig.domain) : undefined;
+const socialImage = new URL(image ?? '/icons/icon-512.png', siteConfig.domain);
+const socialImageAlt = image ? imageAlt ?? description : 'ARTPHASE';
+const socialImageSize = image ? imageDimensions : { width: 512, height: 512 };
 const currentCategory = Astro.url.searchParams.get('category') ?? undefined;
+const jsonLd = structuredData
+  ? JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredData }).replaceAll('<', '\\u003c')
+  : undefined;
 ---
 
 <!doctype html>
@@ -50,17 +56,18 @@ const currentCategory = Astro.url.searchParams.get('category') ?? undefined;
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="ARTPHASE" />
     {canonical && <meta property="og:url" content={canonical} />}
-    {socialImage && <meta property="og:image" content={socialImage} />}
-    {socialImage && imageDimensions && <meta property="og:image:width" content={imageDimensions.width} />}
-    {socialImage && imageDimensions && <meta property="og:image:height" content={imageDimensions.height} />}
-    {socialImage && <meta property="og:image:alt" content={imageAlt ?? description} />}
-    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={socialImage} />
+    {socialImageSize && <meta property="og:image:width" content={socialImageSize.width} />}
+    {socialImageSize && <meta property="og:image:height" content={socialImageSize.height} />}
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={socialTitle ?? pageTitle} />
     <meta name="twitter:description" content={socialDescription} />
-    {socialImage && <meta name="twitter:image" content={socialImage} />}
-    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
 
-    <meta name="author" content="Ramin Tavakoli" />
+    <meta name="author" content={noteAuthor.name} />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#17222d" />
     <meta name="application-name" content="ARTPHASE" />

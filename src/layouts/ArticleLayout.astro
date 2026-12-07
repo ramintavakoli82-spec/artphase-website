@@ -1,5 +1,8 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import DeferredAnimation from '../components/DeferredAnimation.astro';
+import { breadcrumbs, noteAuthor, publisher, siteUrl } from '../config/seo';
+import { siteConfig } from '../config/site';
 import 'katex/dist/katex.min.css';
 const { entry, headings, previousNote, nextNote } = Astro.props;
 const sections = headings.filter((h:any) => h.depth === 2);
@@ -9,48 +12,68 @@ const compactMobileTitle = [
   'passive-harmonic-filter-without-shunt-contactor',
   'available-fault-current-vs-sccr',
 ].includes(entry.id);
-const articleUrl = new URL(Astro.url.pathname, 'https://artphase.ca');
-const socialImage = entry.data.socialImage ?? entry.data.coverImage;
-const articleImage = entry.data.video ? socialImage : entry.data.coverImage;
+const articleUrl = siteUrl(Astro.url.pathname);
+const socialImage = entry.data.socialImage ?? (entry.data.coverAnimation
+  ? entry.data.coverImage?.replace(/\.gif$/, '-animation-still.webp')
+  : entry.data.coverImage);
+const articleImage = socialImage;
+const description = entry.data.seoDescription ?? entry.data.description;
+const title = entry.data.seoTitle ?? entry.data.title;
+const brandedTitle = title.endsWith(` | ${siteConfig.title}`) ? title : `${title} | ${siteConfig.title}`;
 const articleStructuredData = {
   '@type': 'TechArticle',
+  '@id': `${articleUrl}#article`,
   headline: entry.data.title,
   description: entry.data.description,
   datePublished: entry.data.publicationDate.toISOString(),
-  dateModified: (entry.data.updatedDate ?? entry.data.publicationDate).toISOString(),
-  mainEntityOfPage: articleUrl.href,
-  author: { '@type': 'Person', name: 'Ramin Tavakoli' },
-  publisher: { '@type': 'Organization', name: 'ARTPHASE', url: 'https://artphase.ca' },
-  image: articleImage ? new URL(articleImage, 'https://artphase.ca').href : undefined,
-  keywords: entry.data.tags.join(', ')
+  dateModified: entry.data.updatedDate?.toISOString(),
+  mainEntityOfPage: articleUrl,
+  author: { '@id': noteAuthor['@id'], name: noteAuthor.name },
+  publisher: { '@id': publisher['@id'], name: publisher.name },
+  image: articleImage ? siteUrl(articleImage) : undefined,
+  video: entry.data.video ? { '@id': `${articleUrl}#video` } : undefined,
 };
 const videoStructuredData = entry.data.video ? {
   '@type': 'VideoObject',
+  '@id': `${articleUrl}#video`,
   name: entry.data.video.name,
   description: entry.data.video.description,
-  thumbnailUrl: new URL(entry.data.video.thumbnailUrl, 'https://artphase.ca').href,
-  uploadDate: entry.data.publicationDate.toISOString(),
+  thumbnailUrl: siteUrl(entry.data.video.thumbnailUrl),
+  uploadDate: entry.data.video.uploadDate,
   duration: entry.data.video.duration,
-  contentUrl: new URL(entry.data.video.contentUrl, 'https://artphase.ca').href,
+  contentUrl: siteUrl(entry.data.video.contentUrl),
 } : undefined;
-const structuredData = videoStructuredData
-  ? { '@context': 'https://schema.org', '@graph': [articleStructuredData, videoStructuredData] }
-  : { '@context': 'https://schema.org', ...articleStructuredData };
+const structuredData = [
+  articleStructuredData, noteAuthor, publisher,
+  breadcrumbs([
+    { name: 'Home', url: '/' },
+    { name: 'Engineering Notes', url: '/engineering-notes/' },
+    { name: entry.data.title, url: articleUrl },
+  ]),
+  ...(videoStructuredData ? [videoStructuredData] : []),
+];
 ---
-<BaseLayout title={entry.data.title} fullTitle={entry.data.seoTitle} description={entry.data.description} socialTitle={entry.data.socialTitle} socialDescription={entry.data.socialDescription} image={socialImage} imageAlt={entry.data.coverAlt} imageDimensions={entry.data.socialImageDimensions} type="article" structuredData={structuredData}>
+<BaseLayout fullTitle={brandedTitle} description={description} socialTitle={entry.data.socialTitle} socialDescription={entry.data.socialDescription} image={socialImage} imageAlt={entry.data.coverAlt} imageDimensions={entry.data.socialImageDimensions} type="article" structuredData={structuredData}>
   <header class:list={['article-header', 'shell', compactMobileTitle && 'article-header--compact-mobile-title']}>
-    <a class="back-link" href="/engineering-notes">← Engineering Notes</a><p class="eyebrow">{entry.data.noteNumber ? `Engineering Note #${entry.data.noteNumber}` : entry.data.category}</p>
+    <a class="back-link" href="/engineering-notes/">← Engineering Notes</a><p class="eyebrow">{entry.data.noteNumber ? `Engineering Note #${entry.data.noteNumber}` : entry.data.category}</p>
     {entry.data.noteNumber && <p class="article-category">{entry.data.category}</p>}
     <h1>{entry.data.title}</h1><p class="article-subtitle">{entry.data.subtitle}</p>
-    <div class="article-meta"><span>Published {entry.data.publicationDate.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</span>{entry.data.updatedDate && <span>Updated {entry.data.updatedDate.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</span>}<span>{entry.data.readingTime}</span></div>
+    <div class="article-meta"><span>By <a href={noteAuthor.url} rel="author">{noteAuthor.name}</a></span><span>Published <time datetime={entry.data.publicationDate.toISOString().slice(0, 10)}>{entry.data.publicationDate.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</time></span>{entry.data.updatedDate && <span>Updated <time datetime={entry.data.updatedDate.toISOString().slice(0, 10)}>{entry.data.updatedDate.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</time></span>}<span>{entry.data.readingTime}</span></div>
   </header>
-  {entry.data.coverImage && entry.data.coverDisplay && <figure class="article-cover shell"><img src={entry.data.coverImage} alt={entry.data.coverAlt} width="1024" height="1536" decoding="async" fetchpriority="high" /><figcaption>{entry.data.coverCaption}</figcaption></figure>}
+  {entry.data.coverImage && entry.data.coverDisplay && (
+    <figure class="article-cover shell">
+      {entry.data.coverAnimation
+        ? <DeferredAnimation src={entry.data.coverImage} alt={entry.data.coverAlt ?? ''} {...entry.data.coverAnimation} priority />
+        : <img src={entry.data.coverImage} alt={entry.data.coverAlt} width="1024" height="1536" decoding="async" fetchpriority="high" />}
+      <figcaption>{entry.data.coverCaption}</figcaption>
+    </figure>
+  )}
   <div class="article-grid shell">
     <article class="prose"><slot /></article>
     <aside class="toc"><strong>On this page</strong><ol>{sections.map((h:any)=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></aside>
   </div>
   <nav class="article-nav shell" aria-label="Adjacent engineering notes">
-    {previousNote ? <a rel="prev" href={`/engineering-notes/${previousNote.id}`}>← {previousNote.data.title}</a> : <a href="/engineering-notes">← All engineering notes</a>}
-    {nextNote ? <a rel="next" href={`/engineering-notes/${nextNote.id}`}>{nextNote.data.title} →</a> : <a href="/engineering-notes">All engineering notes →</a>}
+    {previousNote ? <a rel="prev" href={`/engineering-notes/${previousNote.id}/`}>← {previousNote.data.title}</a> : <a href="/engineering-notes/">← All engineering notes</a>}
+    {nextNote ? <a rel="next" href={`/engineering-notes/${nextNote.id}/`}>{nextNote.data.title} →</a> : <a href="/engineering-notes/">All engineering notes →</a>}
   </nav>
 </BaseLayout>
