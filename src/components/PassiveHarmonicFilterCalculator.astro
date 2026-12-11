@@ -1,0 +1,217 @@
+---
+const plot = { left: 70, right: 670, top: 32, bottom: 340 };
+const defaultValues = { fundamental: 60, harmonic: 5, capacitance: 100, l1: 0.5, l2: 0.25 };
+
+const calculate = ({ fundamental, harmonic, capacitance, l1, l2 }: typeof defaultValues) => {
+  const target = fundamental * harmonic;
+  const capacitanceF = capacitance * 1e-6;
+  const l1H = l1 * 1e-3;
+  const l2H = l2 * 1e-3;
+  const l3H = 1 / ((2 * Math.PI * target) ** 2 * capacitanceF);
+  const reactance = (frequency: number, inductance: number) => 2 * Math.PI * frequency * inductance;
+  const shunt = (frequency: number) => Math.abs(reactance(frequency, l3H) - 1 / (2 * Math.PI * frequency * capacitanceF));
+  return { target, l1H, l2H, l3H, reactance, shunt };
+};
+
+const buildChart = (values: typeof defaultValues) => {
+  const result = calculate(values);
+  const minimum = values.fundamental;
+  const maximum = result.target * 1.8;
+  const samples = Array.from({ length: 161 }, (_, index) => minimum + (maximum - minimum) * index / 160);
+  const series = {
+    l1: samples.map(frequency => result.reactance(frequency, result.l1H)),
+    l2: samples.map(frequency => result.reactance(frequency, result.l2H)),
+    shunt: samples.map(frequency => result.shunt(frequency)),
+  };
+  const yMaximum = Math.max(...series.l1, ...series.l2, ...series.shunt) * 1.04;
+  const x = (frequency: number) => plot.left + (frequency - minimum) / (maximum - minimum) * (plot.right - plot.left);
+  const y = (impedance: number) => plot.bottom - impedance / yMaximum * (plot.bottom - plot.top);
+  const path = (points: number[]) => points.map((impedance, index) => `${index ? 'L' : 'M'}${x(samples[index]).toFixed(2)} ${y(impedance).toFixed(2)}`).join(' ');
+  return { result, minimum, maximum, yMaximum, x, path, series };
+};
+
+const initial = buildChart(defaultValues);
+const initialFrequencies = [0, .25, .5, .75, 1].map(portion => initial.minimum + (initial.maximum - initial.minimum) * portion);
+const initialImpedances = [0, .25, .5, .75, 1].map(portion => initial.yMaximum * portion);
+---
+
+<section id="lc-tuning-calculator" class="note24-calculator" aria-labelledby="note24-calculator-title">
+  <div class="note24-calculator-heading">
+    <p class="eyebrow">Ideal educational model</p>
+    <h3 id="note24-calculator-title">LC tuning calculator</h3>
+    <p>Estimate an ideal shunt tuning inductance and compare reactor and shunt impedances. This is not an industrial filter design or performance guarantee.</p>
+  </div>
+
+  <form id="note24-calculator-form" novalidate>
+    <div class="note24-input-grid">
+      <label>
+        <span>Fundamental frequency</span>
+        <select name="fundamental" aria-label="Fundamental frequency">
+          <option value="50">50 Hz</option>
+          <option value="60" selected>60 Hz</option>
+        </select>
+      </label>
+      <label>
+        <span>Target harmonic order</span>
+        <input name="harmonic" type="number" min="1" step="1" value="5" inputmode="numeric" required />
+      </label>
+      <label>
+        <span>Capacitance <span class="unit">µF</span></span>
+        <input name="capacitance" type="number" min="0" step="any" value="100" inputmode="decimal" required />
+      </label>
+      <label>
+        <span>L1 line reactor <span class="unit">mH</span></span>
+        <input name="l1" type="number" min="0" step="any" value="0.5" inputmode="decimal" required />
+      </label>
+      <label>
+        <span>L2 load reactor <span class="unit">mH</span></span>
+        <input name="l2" type="number" min="0" step="any" value="0.25" inputmode="decimal" required />
+      </label>
+    </div>
+
+    <div class="note24-actions">
+      <button type="submit">Calculate</button>
+      <button type="reset" class="secondary">Reset example</button>
+    </div>
+    <p id="note24-form-status" class="form-status" role="alert" hidden></p>
+  </form>
+
+  <div class="note24-results" aria-live="polite">
+    <div class="note24-primary-result">
+      <span>Required shunt tuning inductance, L3</span>
+      <strong data-output="l3">2.814477 mH</strong>
+      <small>for <span data-output="target">300 Hz</span></small>
+    </div>
+    <dl>
+      <div><dt>L1 reactance at fundamental</dt><dd data-output="l1-fundamental">0.188 Ω</dd></div>
+      <div><dt>L1 reactance at target</dt><dd data-output="l1-target">0.942 Ω</dd></div>
+      <div><dt>L2 reactance at fundamental</dt><dd data-output="l2-fundamental">0.094 Ω</dd></div>
+      <div><dt>L2 reactance at target</dt><dd data-output="l2-target">0.471 Ω</dd></div>
+      <div><dt>Shunt impedance at fundamental</dt><dd data-output="shunt-fundamental">25.465 Ω</dd></div>
+      <div><dt>Ideal shunt impedance at target</dt><dd data-output="shunt-target">0 Ω</dd></div>
+    </dl>
+  </div>
+</section>
+
+<figure class="note24-response engineering-figure" aria-labelledby="note24-response-caption">
+  <div class="note24-chart-scroll" tabindex="0" role="region" aria-label="Impedance versus frequency chart">
+    <svg viewBox="0 0 720 420" role="img" aria-labelledby="note24-chart-title note24-chart-description">
+      <title id="note24-chart-title">Ideal impedance versus frequency</title>
+      <desc id="note24-chart-description">For the default example, L1 and L2 reactance increase with frequency. Ideal shunt impedance decreases from 25.465 ohms at 60 hertz to zero at the 300 hertz tuning frequency, then increases above resonance.</desc>
+      <rect x="70" y="32" width="600" height="308" class="note24-chart-background" />
+      <g class="note24-grid">
+        <path d="M70 32H670 M70 109H670 M70 186H670 M70 263H670 M70 340H670" />
+        <path d="M70 32V340 M220 32V340 M370 32V340 M520 32V340 M670 32V340" />
+      </g>
+      <g class="note24-y-labels">
+        {initialImpedances.map((value, index) => <text x="60" y={344 - index * 77} text-anchor="end">{value.toFixed(1)}</text>)}
+      </g>
+      <g class="note24-x-labels">
+        {initialFrequencies.map((value, index) => <text x={70 + index * 150} y="363" text-anchor="middle">{Math.round(value)}</text>)}
+      </g>
+      <path data-chart-line="l1" d={initial.path(initial.series.l1)} class="note24-line note24-line-l1" />
+      <path data-chart-line="l2" d={initial.path(initial.series.l2)} class="note24-line note24-line-l2" />
+      <path data-chart-line="shunt" d={initial.path(initial.series.shunt)} class="note24-line note24-line-shunt" />
+      <path data-chart-marker d={`M${initial.x(initial.result.target)} 32V340`} class="note24-resonance-marker" />
+      <text data-chart-marker-label x={initial.x(initial.result.target)} y="25" text-anchor="middle" class="note24-marker-label">300 Hz tuning</text>
+      <g class="note24-axes">
+        <path d="M70 32V340H670" />
+        <text x="370" y="397" text-anchor="middle">Frequency (Hz)</text>
+        <text transform="translate(18 186) rotate(-90)" text-anchor="middle">Ideal impedance magnitude (Ω)</text>
+      </g>
+      <g class="note24-legend" transform="translate(338 52)">
+        <path d="M0 0H30" class="note24-line note24-line-l1" /><text x="38" y="4">L1</text>
+        <path d="M82 0H112" class="note24-line note24-line-l2" /><text x="120" y="4">L2</text>
+        <path d="M164 0H194" class="note24-line note24-line-shunt" /><text x="202" y="4">Shunt LC</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption id="note24-response-caption"><strong>Figure 1.</strong> Ideal component impedance magnitudes for the calculator inputs. Losses and system impedance are excluded.</figcaption>
+</figure>
+
+<script>
+  const initializePassiveFilterCalculator = () => {
+    const form = document.querySelector<HTMLFormElement>('#note24-calculator-form');
+    if (!form || form.dataset.initialized === 'true') return;
+    form.dataset.initialized = 'true';
+
+    const output = (name: string) => document.querySelector<HTMLElement>(`[data-output="${name}"]`);
+    const chartLine = (name: string) => document.querySelector<SVGPathElement>(`[data-chart-line="${name}"]`);
+    const status = document.querySelector<HTMLElement>('#note24-form-status');
+    const description = document.querySelector<SVGDescElement>('#note24-chart-description');
+    const marker = document.querySelector<SVGPathElement>('[data-chart-marker]');
+    const markerLabel = document.querySelector<SVGTextElement>('[data-chart-marker-label]');
+    const xLabels = [...document.querySelectorAll<SVGTextElement>('.note24-x-labels text')];
+    const yLabels = [...document.querySelectorAll<SVGTextElement>('.note24-y-labels text')];
+    const fields = ['fundamental', 'harmonic', 'capacitance', 'l1', 'l2'] as const;
+
+    const format = (value: number, digits = 3) => {
+      if (Math.abs(value) < 1e-10) return '0';
+      return value.toLocaleString('en-CA', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+    };
+
+    const readValues = () => Object.fromEntries(fields.map(name => [name, Number(new FormData(form).get(name))])) as Record<(typeof fields)[number], number>;
+
+    const update = () => {
+      const values = readValues();
+      const invalid = fields.find(name => !Number.isFinite(values[name]) || values[name] <= 0 || (name === 'harmonic' && !Number.isInteger(values[name])));
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach(field => field.removeAttribute('aria-invalid'));
+      if (invalid) {
+        form.querySelector(`[name="${invalid}"]`)?.setAttribute('aria-invalid', 'true');
+        if (status) {
+          status.textContent = invalid === 'harmonic' ? 'Enter a positive whole-number harmonic order.' : 'All values must be finite numbers greater than zero.';
+          status.hidden = false;
+        }
+        return;
+      }
+      if (status) status.hidden = true;
+
+      const target = values.fundamental * values.harmonic;
+      const capacitanceF = values.capacitance * 1e-6;
+      const l1H = values.l1 * 1e-3;
+      const l2H = values.l2 * 1e-3;
+      const l3H = 1 / ((2 * Math.PI * target) ** 2 * capacitanceF);
+      const reactance = (frequency: number, inductance: number) => 2 * Math.PI * frequency * inductance;
+      const shunt = (frequency: number) => Math.abs(reactance(frequency, l3H) - 1 / (2 * Math.PI * frequency * capacitanceF));
+      const set = (name: string, value: string) => { const element = output(name); if (element) element.textContent = value; };
+
+      set('l3', `${format(l3H * 1e3, 6)} mH`);
+      set('target', `${format(target, 2)} Hz`);
+      set('l1-fundamental', `${format(reactance(values.fundamental, l1H))} Ω`);
+      set('l1-target', `${format(reactance(target, l1H))} Ω`);
+      set('l2-fundamental', `${format(reactance(values.fundamental, l2H))} Ω`);
+      set('l2-target', `${format(reactance(target, l2H))} Ω`);
+      set('shunt-fundamental', `${format(shunt(values.fundamental))} Ω`);
+      set('shunt-target', `${format(shunt(target))} Ω`);
+
+      const minimum = values.fundamental;
+      const maximum = target * 1.8;
+      const samples = Array.from({ length: 161 }, (_, index) => minimum + (maximum - minimum) * index / 160);
+      const series = {
+        l1: samples.map(frequency => reactance(frequency, l1H)),
+        l2: samples.map(frequency => reactance(frequency, l2H)),
+        shunt: samples.map(frequency => shunt(frequency)),
+      };
+      const yMaximum = Math.max(...series.l1, ...series.l2, ...series.shunt) * 1.04;
+      const x = (frequency: number) => 70 + (frequency - minimum) / (maximum - minimum) * 600;
+      const y = (impedance: number) => 340 - impedance / yMaximum * 308;
+      const path = (points: number[]) => points.map((impedance, index) => `${index ? 'L' : 'M'}${x(samples[index]).toFixed(2)} ${y(impedance).toFixed(2)}`).join(' ');
+
+      (Object.keys(series) as Array<keyof typeof series>).forEach(name => chartLine(name)?.setAttribute('d', path(series[name])));
+      const markerX = x(target);
+      marker?.setAttribute('d', `M${markerX} 32V340`);
+      if (markerLabel) { markerLabel.setAttribute('x', String(markerX)); markerLabel.textContent = `${format(target, 2)} Hz tuning`; }
+      xLabels.forEach((label, index) => { label.textContent = format(minimum + (maximum - minimum) * index / 4, 0); });
+      yLabels.forEach((label, index) => { label.textContent = format(yMaximum * index / 4, 1); });
+      if (description) description.textContent = `L1 and L2 reactance increase with frequency. Ideal shunt impedance decreases from ${format(shunt(values.fundamental))} ohms at ${format(values.fundamental, 0)} hertz to zero at the ${format(target, 2)} hertz tuning frequency, then increases above resonance.`;
+    };
+
+    form.addEventListener('submit', event => { event.preventDefault(); update(); });
+    form.addEventListener('input', update);
+    form.addEventListener('reset', () => requestAnimationFrame(update));
+    update();
+  };
+
+  initializePassiveFilterCalculator();
+  document.addEventListener('astro:page-load', initializePassiveFilterCalculator);
+</script>

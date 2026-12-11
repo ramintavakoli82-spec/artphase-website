@@ -13,6 +13,8 @@
     "verify:note21": "node scripts/verify-note-21.mjs",
     "verify:note23": "node scripts/verify-note-23.mjs",
     "verify:note23:browser": "node scripts/verify-note-23-browser.mjs",
+    "verify:note24": "node scripts/verify-note-24.mjs",
+    "verify:note24:browser": "node scripts/verify-note-24-browser.mjs",
     "inspect:mp4": "node scripts/inspect-mp4.mjs",
     "build": "astro build",
     "preview": "astro preview"

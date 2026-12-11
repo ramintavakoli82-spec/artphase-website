@@ -1,0 +1,224 @@
+---
+title: How Does a Passive Harmonic Filter Work?
+seoTitle: "How Does a Passive Harmonic Filter Work? | ARTPHASE"
+seoDescription: "Learn how passive harmonic filters reduce VFD harmonics using series reactors and a tuned LC shunt branch. Explore 5th harmonic tuning with an interactive calculator."
+noteNumber: 24
+subtitle: Why 60 Hz Passes While Harmonic Currents Take Another Path
+description: "Learn how series reactors and a tuned LC shunt branch give fundamental and harmonic currents different paths through a passive harmonic filter."
+listingDescription: "See why 60 Hz current passes through a passive harmonic filter while a tuned LC branch provides a lower-impedance path for fifth-harmonic current."
+socialTitle: How Does a Passive Harmonic Filter Work?
+socialDescription: "Same filter, different frequencies, different paths: explore series-reactor blocking, tuned LC bypassing and an interactive fifth-harmonic calculator."
+publicationDate: 2026-12-11
+category: Power Quality
+tags: [passive harmonic filter, VFD, harmonics, power quality, fifth harmonic, LC resonance, harmonic mitigation, harmonic filter tuning]
+readingTime: 10 min read
+draft: false
+coverImage: /images/engineering-notes/how-passive-harmonic-filters-work-poster.png
+listingImage: /images/engineering-notes/how-passive-harmonic-filters-work-poster.png
+socialImage: /images/engineering-notes/how-passive-harmonic-filters-work-poster.png
+socialImageDimensions: { width: 1080, height: 1350 }
+coverAlt: "Conceptual passive harmonic filter showing 60 Hz current in the main path and 300 Hz fifth-harmonic current using a tuned LC shunt branch."
+coverDisplay: false
+video:
+  name: How a Passive Harmonic Filter Gives 60 Hz and 300 Hz Current Different Paths
+  description: A silent conceptual animation showing fundamental current passing through two series reactors and fifth-harmonic current being opposed upstream while using a tuned LC shunt path.
+  contentUrl: /images/engineering-notes/how-passive-harmonic-filters-work.mp4
+  thumbnailUrl: /images/engineering-notes/how-passive-harmonic-filters-work-poster.png
+  duration: PT12S
+  uploadDate: "2026-12-11"
+---
+
+import EngineeringTable from '../../components/EngineeringTable.astro';
+import EngineeringVideo from '../../components/EngineeringVideo.astro';
+import EquationBlock from '../../components/EquationBlock.astro';
+import PassiveHarmonicFilterCalculator from '../../components/PassiveHarmonicFilterCalculator.astro';
+import '../../styles/note-24.css';
+
+## How does a passive harmonic filter work?
+
+A passive harmonic filter reduces the propagation of harmonic currents from a variable frequency drive (VFD) by combining **series inductive impedance** with a **frequency-selective LC shunt path**. At 60 Hz, the series reactors have relatively low reactance and the shunt branch has comparatively high impedance. Near its 300 Hz tuning frequency, the reactors present more opposition while the shunt branch presents very low ideal impedance.
+
+No sensors, microprocessors or active electronic control are required for this passive filtering mechanism. Harmonic current divides according to the complex impedances of the filter and the upstream network, so a practical filter reduces harmonic propagation rather than necessarily eliminating it.
+
+<EngineeringVideo
+  src="/images/engineering-notes/how-passive-harmonic-filters-work.mp4"
+  poster="/images/engineering-notes/how-passive-harmonic-filters-work-poster.png"
+  alt="Silent conceptual animation showing green 60 hertz current flowing through L1 and L2 to a VFD, followed by red 300 hertz fifth-harmonic current encountering higher series reactance and using the tuned L3-C shunt branch."
+  captionId="note24-animation-caption"
+  caption="Conceptual illustration of fundamental and 5th harmonic current paths through a passive harmonic filter."
+/>
+
+<p class="note24-visual-description"><strong>Visual description:</strong> L1 and L2 are series reactors in the source-to-VFD path. L3 and C form a series-connected shunt branch between them. Green arrows show 60 Hz fundamental current passing through the main path. Red arrows show 300 Hz fifth-harmonic current facing higher reactor impedance and taking the tuned shunt path; a smaller residual can still reach the source.</p>
+
+## Understanding the circuit
+
+The conceptual passive harmonic filter illustrated in the animation consists of:
+
+- **L1:** line-side series reactor.
+- **L2:** load-side series reactor.
+- **L3:** shunt tuning reactor.
+- **C:** shunt capacitor.
+
+The two series reactors are installed in the main power path. The series-connected L3 and C form a tuned shunt branch connected between the reactors.
+
+This is a simplified educational equivalent circuit. Commercial passive harmonic filters may use different circuit configurations, magnetic arrangements and tuning strategies.
+
+## 1. What happens at 60 Hz?
+
+At the fundamental frequency, the series reactors present relatively low reactance, allowing power to flow from the AC source to the VFD. Inductive reactance is:
+
+<EquationBlock>
+$$
+X_L = 2\pi fL
+$$
+</EquationBlock>
+
+At lower frequencies, inductive reactance is lower. The tuned LC shunt branch presents a comparatively higher impedance at 60 Hz, but it still draws capacitive reactive current. Fundamental voltage drop and capacitive reactive power must therefore be considered in practical filter design.
+
+## 2. What happens at 300 Hz?
+
+The fifth harmonic of a 60 Hz power system is:
+
+<EquationBlock>
+$$
+f_5 = 5 \times 60 = 300\ \mathrm{Hz}
+$$
+</EquationBlock>
+
+At 300 Hz, each series reactor has five times its reactance at 60 Hz. This increased reactance helps oppose harmonic-current propagation toward the upstream power system. Meanwhile, the tuned LC shunt branch provides a low-impedance alternative path.
+
+The two mechanisms work together:
+
+- **Inductive harmonic blocking.**
+- **Tuned harmonic bypassing.**
+
+## 3. Why does the shunt impedance decrease?
+
+Capacitive reactance is:
+
+<EquationBlock>
+$$
+X_C = \frac{1}{2\pi fC}
+$$
+</EquationBlock>
+
+For an ideal series LC branch:
+
+<EquationBlock>
+$$
+Z_{LC} = j\left(2\pi fL - \frac{1}{2\pi fC}\right)
+$$
+</EquationBlock>
+
+Its impedance magnitude is:
+
+<EquationBlock>
+$$
+\lvert Z_{LC}\rvert = \lvert X_L-X_C\rvert
+$$
+</EquationBlock>
+
+At resonance, $X_L=X_C$, so the inductive and capacitive reactances cancel. The ideal series LC impedance becomes zero. In practical circuits, winding resistance, capacitor equivalent series resistance and other losses limit the minimum impedance.
+
+The resonant frequency is:
+
+<EquationBlock>
+$$
+f_r = \frac{1}{2\pi\sqrt{LC}}
+$$
+</EquationBlock>
+
+## 4. Numerical engineering example
+
+Use these independent educational values: 60 Hz fundamental frequency, fifth harmonic, 100 µF capacitance, L1 = 0.5 mH, L2 = 0.25 mH and L3 = 2.814477323 mH. The shunt reactor is calculated from:
+
+<EquationBlock>
+$$
+L_3 = \frac{1}{(2\pi f_r)^2 C}
+$$
+</EquationBlock>
+
+<EngineeringTable number="1" caption="Ideal component reactance and shunt impedance in the educational example" scrollLabel="Ideal passive harmonic filter impedance values at 60 and 300 hertz">
+  <thead><tr><th scope="col">Parameter</th><th scope="col">60 Hz</th><th scope="col">300 Hz</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">L1 reactance</th><td>0.188 Ω</td><td>0.942 Ω</td></tr>
+    <tr><th scope="row">L2 reactance</th><td>0.094 Ω</td><td>0.471 Ω</td></tr>
+    <tr><th scope="row">L3 reactance</th><td>1.061 Ω</td><td>5.305 Ω</td></tr>
+    <tr><th scope="row">Capacitive reactance</th><td>26.526 Ω</td><td>5.305 Ω</td></tr>
+    <tr><th scope="row">Ideal shunt impedance magnitude</th><td>25.465 Ω</td><td>0 Ω</td></tr>
+  </tbody>
+</EngineeringTable>
+
+The series reactors offer greater opposition to higher-frequency currents while the tuned shunt branch provides a low-impedance path near resonance. These component values are illustrative and are **not a validated industrial filter design**.
+
+## 5. What about the 7th, 11th and higher harmonics?
+
+The fifth harmonic is not the only harmonic generated by a conventional six-pulse VFD rectifier. Characteristic harmonic orders follow:
+
+<EquationBlock>
+$$
+h = 6k \pm 1,\qquad k=1,2,3,\ldots
+$$
+</EquationBlock>
+
+<EngineeringTable number="2" caption="Common characteristic harmonics in a 60 Hz system" scrollLabel="Characteristic harmonic orders and frequencies">
+  <thead><tr><th scope="col">Harmonic order</th><th scope="col">Frequency</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">5th</th><td>300 Hz</td></tr>
+    <tr><th scope="row">7th</th><td>420 Hz</td></tr>
+    <tr><th scope="row">11th</th><td>660 Hz</td></tr>
+    <tr><th scope="row">13th</th><td>780 Hz</td></tr>
+    <tr><th scope="row">17th</th><td>1,020 Hz</td></tr>
+    <tr><th scope="row">19th</th><td>1,140 Hz</td></tr>
+  </tbody>
+</EngineeringTable>
+
+The fifth harmonic is typically one of the most significant low-order harmonics associated with six-pulse rectifiers. This note uses it to illustrate tuned harmonic bypassing. Practical filters may attenuate multiple harmonic orders, but performance depends on topology, tuning, source impedance, load conditions and component characteristics. The illustrated circuit does not remove every higher-order harmonic or guarantee a specific total harmonic current distortion (THDi).
+
+## 6. Interactive LC tuning calculator
+
+The calculator retains full internal precision and rounds only displayed results. It uses ideal component equations, excludes losses and network impedance, and does not predict THDi.
+
+<PassiveHarmonicFilterCalculator />
+
+## 7. Practical engineering considerations
+
+Correct tuning alone does not guarantee successful harmonic mitigation. A practical passive harmonic filter design must consider:
+
+- Fundamental voltage drop.
+- Capacitive reactive current.
+- Leading power factor at light load.
+- Source impedance.
+- Harmonic resonance and amplification.
+- Component tolerances.
+- Inductor and capacitor losses.
+- Thermal, voltage and current ratings.
+- Load-dependent harmonic performance.
+
+Practical tuning may intentionally differ from the exact target harmonic frequency. A complete system-level assessment is necessary before selecting or designing an industrial passive harmonic filter.
+
+For related operating considerations, see [why a passive filter capacitor branch can raise bus voltage at light VFD load](/engineering-notes/passive-harmonic-filter-without-shunt-contactor/) and [how passive, active and hybrid harmonic-filter architectures compare](/engineering-notes/phf-vs-ahf-vs-hybrid/).
+
+## Frequently asked questions
+
+<div class="note24-faq">
+  <h3>How does a passive harmonic filter reduce VFD harmonics?</h3>
+  <p>Series reactors increase impedance with frequency, while a tuned shunt branch provides an alternative low-impedance path for selected harmonic currents.</p>
+
+  <h3>What is the fifth harmonic in a 60 Hz system?</h3>
+  <p>It is 300 Hz.</p>
+
+  <h3>Why are capacitors and inductors used together in harmonic filters?</h3>
+  <p>Their opposite reactance characteristics allow LC circuits to produce frequency-selective impedance.</p>
+
+  <h3>Does a passive harmonic filter remove all harmonics?</h3>
+  <p>No. Attenuation depends on filter design, network impedance, harmonic spectrum and operating conditions.</p>
+</div>
+
+## Conclusion
+
+**Same filter. Different frequencies. Different paths.**
+
+Passive harmonic filters use the frequency-dependent electrical behavior of inductors and capacitors to help reduce harmonic-current propagation. No active switching or digital control is required for the passive filtering mechanism.
+
+— ARTPHASE | Engineering Note #24
